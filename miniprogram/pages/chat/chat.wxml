@@ -1,0 +1,54 @@
+<view class="ch-page">
+  <view class="navbar" style="padding-top:{{top}}px">
+    <view class="ch-nav center" style="height:{{nav}}px">
+      <view class="ch-back center" bindtap="back" aria-label="返回"><image class="icon-lg" src="/assets/icons/ChevronLeft-d.png" mode="aspectFill"/></view>
+      <text>厨房助手</text>
+    </view>
+  </view>
+  <view style="height:{{top + nav}}px"></view>
+  <view class="ch-welcome">
+    <view class="row between">
+      <view class="row"><image class="ch-hat" src="/assets/icons/ChefHat-a.png" mode="aspectFill"/><text class="ch-mode">{{online ? '在线对话 · AI' : '本地模式 · 规则推荐'}}</text></view>
+      <text class="ch-total">家有 {{count}} 种食材</text>
+    </view>
+    <view class="ch-title">今天想吃点什么？</view>
+    <view class="ch-desc">告诉我刚买了什么，或让我帮你选菜。修改食材会先请你确认。</view>
+    <view wx:for="{{prompts}}" wx:key="*this" class="ch-prompt row between" data-prompt="{{item}}" bindtap="ask">
+      <text>{{item}}</text><image class="mini" src="/assets/icons/ChevronRight-m.png" mode="aspectFill"/>
+    </view>
+  </view>
+
+  <view wx:for="{{messages}}" wx:for-item="msg" wx:key="key" class="ch-msg {{msg.user ? 'ch-mine' : ''}}">
+    <view class="ch-text">{{msg.text}}</view>
+    <view wx:if="{{msg.changes.length}}" class="ch-update">
+      <view wx:for="{{msg.changes}}" wx:key="*this" class="ch-change">{{item}}</view>
+      <view class="ch-actions row" wx:if="{{msg.pending}}">
+        <view class="ch-no center" bindtap="cancel" data-key="{{msg.key}}">取消</view>
+        <view class="ch-yes primary center" bindtap="confirm" data-key="{{msg.key}}">确认修改</view>
+      </view>
+      <view wx:if="{{!msg.pending}}" class="ch-status">{{msg.status}}</view>
+    </view>
+    <view wx:for="{{msg.cards}}" wx:key="id" class="ch-card" data-id="{{item.id}}" bindtap="open">
+      <view class="row">
+        <image class="ch-thumb" src="{{item.pic}}" mode="aspectFill"/>
+        <view class="grow">
+          <view class="ch-name">{{item.name}}</view>
+          <view class="row ch-stats"><text class="{{item.full ? 'ch-ok' : 'ch-number'}}">{{item.info}}</text><text class="sep"></text>{{item.minutes}} 分钟</view>
+          <view class="ch-needs">{{item.sub}}</view>
+        </view>
+        <image class="mini" src="/assets/icons/ChevronRight-m.png" mode="aspectFill"/>
+      </view>
+      <view class="ch-pair">{{item.pair}}</view>
+    </view>
+  </view>
+  <view class="ch-msg" wx:if="{{busy}}"><view class="ch-text">在菜谱里挑选合适的搭配…</view></view>
+  <view class="ch-dock">
+    <view class="ch-shortcuts row">
+      <view wx:for="{{shortcuts}}" wx:key="*this" class="ch-shortcut" bindtap="ask" data-prompt="{{item}}">{{item}}</view>
+    </view>
+    <view class="row">
+      <input class="ch-input grow" value="{{draft}}" bindinput="edit" bindconfirm="send" maxlength="240" confirm-type="send" placeholder="问菜谱，或说“鸡蛋还剩3个”" aria-label="给厨房助手发消息"/>
+      <view class="ch-send center primary {{busy || !draft ? 'disabled' : ''}}" bindtap="send" aria-label="发送"><image class="icon-lg" src="/assets/icons/ArrowRight-w.png" mode="aspectFill"/></view>
+    </view>
+  </view>
+</view>

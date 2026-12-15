@@ -1,0 +1,15 @@
+{
+  "description": "一口世界 · 旅行菜谱",
+  "miniprogramRoot": "miniprogram/",
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "one-bite-world",
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "minifyWXML": true,
+    "minifyWXSS": true,
+    "urlCheck": true
+  }
+}

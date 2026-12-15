@@ -1,0 +1,129 @@
+<view class="detail" wx:if="{{recipe}}">
+  <view class="navbar" style="padding-top:{{top}}px">
+    <view class="detail-nav row" style="height:{{nav}}px">
+      <view class="back center" bindtap="back" aria-label="返回"><image class="icon-lg" src="/assets/icons/ChevronLeft-d.png" mode="aspectFill"/></view>
+      <view class="detail-nav-title">{{cooking ? '跟着做' : done ? '菜卡已点亮' : '菜谱详情'}}</view>
+    </view>
+  </view>
+  <view style="height:{{nav + top}}px"></view>
+  <block wx:if="{{!cooking && !done}}">
+    <view class="recipe-pic">
+      <image class="fill" src="{{pic}}" mode="aspectFill"/>
+      <view class="pic-tag row"><image class="mini" src="/assets/icons/MapPin-w.png" mode="aspectFill"/>{{recipe.country}}</view>
+      <view class="recipe-heart center" bindtap="like" aria-label="{{liked ? '取消收藏' : '收藏'}}{{recipe.name}}"><image class="icon-lg" src="/assets/icons/Heart-{{liked ? 'a' : 'd'}}.png" mode="aspectFill"/></view>
+    </view>
+    <view class="recipe-main">
+      <view class="row between">
+        <text class="recipe-name grow">{{recipe.name}}</text>
+        <view class="stamp-link row" wx:if="{{stamped}}" bindtap="unstamp" aria-label="撤销打卡"><image class="mini" src="/assets/icons/Stamp-a.png" mode="aspectFill"/>做过 {{count}} 次</view>
+        <view class="stamp-link row" wx:if="{{!stamped}}" bindtap="already"><image class="mini" src="/assets/icons/Stamp-a.png" mode="aspectFill"/>我做过</view>
+      </view>
+      <view class="native-name">{{recipe.local}}</view>
+      <view class="recipe-stats row">
+        <view class="row"><image class="mini" src="/assets/icons/Clock3-m.png" mode="aspectFill"/>{{recipe.minutes}} 分钟</view>
+        <text class="sep"></text>
+        <view class="row"><image class="mini" src="/assets/icons/ChartNoAxesColumn-m.png" mode="aspectFill"/>{{recipe.level}}</view>
+        <text class="sep"></text>
+        <view>{{recipe.flavor}}</view>
+      </view>
+      <view class="row meal-tags"><text class="meal-label">{{meta.occasion}}</text><text class="meal-label">{{meta.benefit}}</text></view>
+      <view class="description">{{recipe.intro}}</view>
+      <view class="stock-box" wx:if="{{inventorySize}}">
+        <view class="row between">
+          <view class="stock-ratio">主料匹配 {{match.percent}}%</view>
+          <view class="stock-access row" bindtap="pantry">{{match.have.length}} / {{match.total}} 种已登记<image class="mini" src="/assets/icons/ChevronRight-g.png" mode="aspectFill"/></view>
+        </view>
+        <view class="stock-track"><view class="stock-fill" style="width:{{match.percent}}%"></view></view>
+        <view wx:if="{{haveText}}" class="stock-have">已有{{haveText}}</view>
+        <view class="stock-missing" wx:if="{{missingText}}">还缺{{missingText}}</view>
+        <view class="stock-extra" wx:if="{{extraText}}">另需核对{{extraText}}</view>
+        <view class="stock-help">只按主料种类计算，实际用量请看清单。</view>
+      </view>
+      <view class="row between stock-empty" bindtap="pantry" wx:if="{{!inventorySize}}">
+        <text>登记家里的食材，看看还缺什么</text><image class="mini" src="/assets/icons/ChevronRight-g.png" mode="aspectFill"/>
+      </view>
+      <view class="ingredient-head row between">
+        <text class="h2">食材清单</text>
+        <view class="stepper row">
+          <view class="step-btn center {{people === 1 ? 'disabled' : ''}}" bindtap="adjust" data-delta="-1" aria-label="减少人数"><image class="mini" src="/assets/icons/Minus-d.png" mode="aspectFill"/></view>
+          <text class="step-num">{{people}} 人份</text>
+          <view class="step-btn center {{people === 8 ? 'disabled' : ''}}" bindtap="adjust" data-delta="1" aria-label="增加人数"><image class="mini" src="/assets/icons/Plus-d.png" mode="aspectFill"/></view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:if="{{cooking}}">
+    <view class="guide">
+      <view class="row">
+        <image class="miniature" src="{{pic}}" mode="aspectFill"/>
+        <view class="grow"><view class="guide-name one-line">{{recipe.name}}</view><view class="hint">{{people}} 人份 · {{recipe.country}}</view></view>
+        <view bindtap="showIngredients" class="guide-toggle">{{showItems ? '收起食材' : '查看食材'}}</view>
+      </view>
+      <view class="guide-count row between"><text>第 {{step + 1}} 步</text><text class="hint">共 {{steps.length}} 步</text></view>
+      <view class="progress-track"><view class="progress-fill" style="width:{{steps[step].percent}}%"></view></view>
+      <view class="step-title">{{steps[step].title}}</view>
+      <view class="step-body">{{steps[step].body}}</view>
+      <view class="h2" wx:if="{{showItems}}">食材清单</view>
+    </view>
+  </block>
+  <view class="ingredients" wx:if="{{!done && (!cooking || showItems)}}">
+    <view class="line row between" wx:for="{{ingredients}}" wx:key="name">
+      <view class="grow"><text>{{item.name}}</text><text class="stock-mark" wx:if="{{item.stocked}}">{{item.stockNote ? '家里有 '+item.stockNote : '家里有'}}</text></view><text class="qty">{{item.amount}}</text>
+    </view>
+    <view class="portion-note" wx:if="{{people !== 2}}">已按人数换算。鸡蛋可打散后分取，调味和加水量按实际情况调整。</view>
+  </view>
+
+  <block wx:if="{{!cooking && !done}}">
+    <view class="recipe-main method">
+      <text class="h2">烹饪步骤</text>
+      <view class="method-item" wx:for="{{steps}}" wx:key="num" bindtap="start" data-step="{{index}}">
+        <view class="method-num center">{{item.num}}</view>
+        <view class="grow">
+          <view class="method-title row between">{{item.title}}<image class="mini" src="/assets/icons/ChevronRight-m.png" mode="aspectFill"/></view>
+          <view class="method-text">{{item.body}}</view>
+        </view>
+      </view>
+      <view class="chef-note">
+        <view class="note-title row"><image class="icon" src="/assets/icons/ChefHat-a.png" mode="aspectFill"/>厨房小贴士</view>
+        <view class="note-text">{{recipe.tip}}</view>
+      </view>
+      <view class="pair-box">
+        <view class="note-title row"><image class="icon" src="/assets/icons/Salad-g.png" mode="aspectFill"/>这道菜怎么搭</view>
+        <view class="note-text">{{meta.pair}}</view>
+        <view class="pair-row row" wx:if="{{partner}}" bindtap="showPair">
+          <image class="miniature" mode="aspectFill" src="{{partner.pic}}"/>
+          <view class="grow">
+            <view class="pair-label">从我会的菜里搭一道</view>
+            <view class="pair-name one-line">{{partner.name}}</view>
+            <view class="pair-info">{{partner.minutes}} 分钟{{inventorySize ? ' · 主料 '+partner.percent+'%' : ''}}</view>
+          </view>
+          <image class="mini" mode="aspectFill" src="/assets/icons/ChevronRight-g.png"/>
+        </view>
+      </view>
+      <view wx:if="{{!own && !recipe.sourceLabel}}" class="image-note">家常版做法 · 图片由 AI 生成，仅供参考</view>
+      <view wx:if="{{recipe.sourceLabel}}" class="image-note">家常改写 · {{recipe.sourceLabel}} · {{recipe.license}}</view>
+      <view wx:if="{{own}}" class="delete-own" bindtap="deleteOwn">删除这份私房菜谱</view>
+    </view>
+    <view class="actionbar row between">
+      <view class="action secondary" bindtap="add">{{listed === people ? '查看采购单' : listed ? '更新采购单' : '加入采购单'}}</view>
+      <view class="action primary center" data-step="0" bindtap="start"><image class="icon" src="/assets/icons/CookingPot-w.png" mode="aspectFill"/>开始做菜</view>
+    </view>
+  </block>
+  <view class="actionbar row between" wx:if="{{cooking}}">
+    <view class="action secondary {{step === 0 ? 'disabled' : ''}}" bindtap="prev">上一步</view>
+    <view class="action primary center" bindtap="next">{{step + 1 === steps.length ? '完成并打卡' : '下一步'}}<image class="icon arrow" src="/assets/icons/ArrowRight-w.png" mode="aspectFill"/></view>
+  </view>
+
+  <view class="finish center" wx:if="{{done}}">
+    <view class="finish-image">
+      <image class="fill round" src="{{pic}}" mode="aspectFill"/>
+      <view class="finish-seal center">{{recipe.code}}</view>
+    </view>
+    <view class="finish-name">{{recipe.name}}，开饭！</view>
+    <view class="finish-note">{{count === 1 ? '这张菜卡已收入“我会的菜”。' : '你已经做过这道菜 '+count+' 次。'}}</view>
+    <view class="pill primary" bindtap="learned">查看我会的菜</view>
+    <view class="finish-pass" wx:if="{{!own && !recipe.sourceLabel}}" bindtap="passport">查看美食护照</view>
+    <view class="finish-back" bindtap="back">回到菜谱</view>
+  </view>
+</view>

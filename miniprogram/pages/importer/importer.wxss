@@ -1,0 +1,35 @@
+.ic-page { padding: 0 34rpx calc(55rpx + env(safe-area-inset-bottom)); overflow-wrap: anywhere; }
+.ic-nav { font-weight: 650; font-size: 32rpx; position: relative; }
+.ic-back { position: absolute; left: 10rpx; width: 80rpx; height: 100%; }
+.ic-progress { padding: 16rpx 0 36rpx; justify-content: space-between; }
+.ic-bar { width: 32%; height: 7rpx; background: #f0e9df; border-radius: 12rpx; }
+.ic-bar.ic-done { background: #f0582e; }
+.ic-alert, .ic-warning { padding: 20rpx 24rpx; background: #fff0e4; color: #ae3d18; font-size: 25rpx; line-height: 1.55; border-radius: 20rpx; margin-bottom: 24rpx; }
+.ic-warning { margin: 16rpx 0; }
+.ic-copy { margin-top: 13rpx; }
+.ic-label { font-size: 28rpx; font-weight: 650; margin: 30rpx 0 14rpx; }
+.ic-link { font-size: 26rpx; color: #cf431b; padding: 16rpx 0 8rpx; }
+.ic-field { display: block; box-sizing: border-box; color: #342d27; font-family: inherit; font-size: 28rpx; width: 100%; border: 2rpx solid #ece4db; border-radius: 22rpx; background: #fff; padding: 20rpx 24rpx; line-height: 1.65; resize: vertical; outline-color: #f79365; }
+.ic-post { height: 355rpx; }
+.ic-footnote { margin-top: 14rpx; font-size: 23rpx; color: #827971; }
+.ic-button, .ic-change, .ic-save { font-size: 29rpx; margin-top: 24rpx; height: 92rpx; border-radius: 55rpx; }
+.ic-wait { opacity: .6; }
+.ic-choices { margin: 26rpx 0 12rpx; }
+.ic-online { font-size: 27rpx; color: #bd401a; border: 2rpx solid #f1d4bf; border-radius: 32rpx; width: 48.5%; height: 74rpx; }
+.ic-muted { margin-top: 25rpx; text-align: center; }
+.ic-input { height: 84rpx; padding: 0 22rpx; line-height: 1.45; }
+.ic-country { width: 58%; }
+.ic-minutes { width: 38%; }
+.ic-option { font-size: 23rpx; color: #85786b; font-weight: 400; margin-left: 9rpx; }
+.ic-items { height: 232rpx; }
+.ic-directions { height: 310rpx; }
+.ic-tip { height: 158rpx; }
+.ic-paper { border-radius: 27rpx; padding: 30rpx; background: white; border: 2rpx solid #eee6df; }
+.ic-title { word-break: break-all; }
+.ic-meta { margin-top: 12rpx; font-size: 25rpx; color: #8a6d58; }
+.ic-ingredient { border-bottom: 1rpx solid #f1ebe5; line-height: 1.65; padding: 14rpx 0; }
+.ic-qty { margin-left: 14rpx; }
+.ic-step, .ic-advice { margin: 16rpx 0; font-size: 28rpx; color: #52473c; line-height: 1.75; }
+.ic-step-name { margin-bottom: 6rpx; color: #c44a1e; font-size: 25rpx; font-weight: 600; }
+.ic-change { width: 39%; }
+.ic-save { width: 57%; }

@@ -1,0 +1,8 @@
+const fs=require('node:fs')
+const path=require('node:path')
+const {execFileSync}=require('node:child_process')
+const root=path.join(__dirname,'..')
+const files=fs.readdirSync(__dirname).filter(f=>f.endsWith('.test.js')).sort().map(f=>'tests/'+f)
+files.push('server/server.test.js')
+for(const file of files)execFileSync(process.execPath,[file],{cwd:root,stdio:'inherit'})
+console.log(files.length+' 组测试均已通过。')

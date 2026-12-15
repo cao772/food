@@ -1,0 +1,66 @@
+{
+  "commit": "d9766cbec47531dd500a3b4585a2d89115606c2e",
+  "licenseBlob": "fdddb29aa445bf3d6a5d843d6dd77e10a9f99657",
+  "files": [
+    {
+      "path": "dishes/vegetable_dish/白灼菜心/白灼菜心.md",
+      "sha": "c45e61ea554cfb8e4b520a58fa722b435166d056"
+    },
+    {
+      "path": "dishes/vegetable_dish/红烧茄子.md",
+      "sha": "e7f48f396da6c008df9d694f768c728bb7f76662"
+    },
+    {
+      "path": "dishes/vegetable_dish/凉拌黄瓜.md",
+      "sha": "2c16a64c5bd977ff3dafcd6079b816586f207f7f"
+    },
+    {
+      "path": "dishes/vegetable_dish/酸辣土豆丝.md",
+      "sha": "f93bb62fdb625738e7414c6374df97e94864fde6"
+    },
+    {
+      "path": "dishes/vegetable_dish/蒜蓉西兰花.md",
+      "sha": "1ee282e1c472bff777b82885e0e0779bdcef6375"
+    },
+    {
+      "path": "dishes/vegetable_dish/西红柿炒鸡蛋.md",
+      "sha": "c94b0ca05505ac47e509235ed2b4c5bd4e079370"
+    },
+    {
+      "path": "dishes/meat_dish/宫保鸡丁/宫保鸡丁.md",
+      "sha": "2aeba3a2514b49a4313f14dda0f3d88cb5b52e40"
+    },
+    {
+      "path": "dishes/meat_dish/可乐鸡翅.md",
+      "sha": "e1b65f28a8e1a5530755db257237b37d648fb2a9"
+    },
+    {
+      "path": "dishes/meat_dish/麻婆豆腐/麻婆豆腐.md",
+      "sha": "202fdaa3ebccf73b0d420d32c5440aed26e19e02"
+    },
+    {
+      "path": "dishes/meat_dish/西红柿土豆炖牛肉/西红柿土豆炖牛肉.md",
+      "sha": "c0f4b1168036b999953cc5dec7c41234f69297ac"
+    },
+    {
+      "path": "dishes/meat_dish/小炒肉.md",
+      "sha": "032eb327d45dbb8b9f774376853bb5e5208c3942"
+    },
+    {
+      "path": "dishes/meat_dish/鱼香肉丝.md",
+      "sha": "f9b84da094a61b32fbfae1bcb0547daf3b8552ca"
+    },
+    {
+      "path": "dishes/staple/葱油拌面.md",
+      "sha": "1552e056e9bff35cdf266038e391f99852687f31"
+    },
+    {
+      "path": "dishes/staple/蛋炒饭.md",
+      "sha": "fe50d9c74b669551c0edb9f6f54f6d0fa14e421f"
+    },
+    {
+      "path": "dishes/soup/紫菜蛋花汤.md",
+      "sha": "5afa5e0bc863a3fd23c4508a0e21da7141397fd5"
+    }
+  ]
+}

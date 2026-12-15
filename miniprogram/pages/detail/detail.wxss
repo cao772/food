@@ -1,0 +1,80 @@
+.detail { padding-bottom: calc(173rpx + env(safe-area-inset-bottom)); }
+.detail-nav { position: relative; justify-content: center; }
+.back { position: absolute; left: 10rpx; width: 80rpx; height: 100%; }
+.detail-nav-title { font-size: 32rpx; font-weight: 650; }
+.recipe-pic { margin: 10rpx 32rpx 0; position: relative; height: 408rpx; background: #ede8e0; border-radius: 34rpx; overflow: hidden; }
+.pic-tag { position: absolute; bottom: 26rpx; left: 26rpx; border-radius: 30rpx; color: #fff; background: rgba(27,17,10,.65); padding: 10rpx 20rpx; font-size: 24rpx; }
+.pic-tag .mini { margin-right: 7rpx; }
+.recipe-heart { position: absolute; right: 24rpx; top: 24rpx; background: rgba(255,254,250,.96); width: 80rpx; height: 80rpx; border-radius: 50%; }
+.recipe-main, .ingredients { padding: 0 36rpx; }
+.recipe-name { font-size: 47rpx; font-weight: 750; letter-spacing: -1rpx; margin-top: 28rpx; }
+.native-name { font-size: 27rpx; color: #827869; font-style: italic; margin-top: 3rpx; }
+.stamp-link { margin-top: 30rpx; padding: 10rpx 18rpx; border-radius: 32rpx; color: #c7451b; background: #ffebdd; font-size: 24rpx; }
+.stamp-link .mini { margin-right: 8rpx; }
+.recipe-stats { margin: 24rpx 0 21rpx; font-size: 26rpx; color: #6a655c; }
+.recipe-stats .mini { margin-right: 9rpx; width: 30rpx; height: 30rpx; }
+.recipe-stats .sep { margin: 0 20rpx; }
+.description { font-size: 29rpx; line-height: 1.72; color: #4a443c; }
+.ingredient-head { margin: 42rpx 0 10rpx; padding-top: 34rpx; border-top: 2rpx solid #ece6de; }
+.detail .step-num { min-width: 90rpx; }
+.detail .step-btn { width: 70rpx; height: 66rpx; }
+.portion-note, .image-note { color: #7d746a; font-size: 24rpx; line-height: 1.7; padding: 22rpx 0 0; }
+.method { margin-top: 54rpx; }
+.method-item { display:flex; align-items: flex-start; margin-top: 32rpx; }
+.method-num { width: 46rpx; height: 46rpx; border-radius: 50%; margin-right: 20rpx; background: #feebde; color: #c14820; font-size: 25rpx; font-weight: 650; }
+.method-title { font-weight: 650; font-size: 31rpx; }
+.method-text { line-height: 1.78; color: #514940; margin-top: 12rpx; font-size: 29rpx; }
+.chef-note { margin-top: 48rpx; background: #fff0e2; border-radius: 28rpx; padding: 30rpx; }
+.note-title { font-size: 30rpx; font-weight: 650; color: #b7431e; }
+.note-title .icon { margin-right: 10rpx; }
+.note-text { margin-top: 14rpx; line-height: 1.75; color: #6d4a35; }
+.image-note { text-align: center; margin-top: 8rpx; }
+.actionbar { position: fixed; z-index: 12; bottom: 0; left: 0; right: 0; padding: 21rpx 32rpx calc(21rpx + env(safe-area-inset-bottom)); border-top: 1rpx solid #efeae4; background: #fffefa; }
+.action { line-height: 92rpx; height: 92rpx; text-align: center; border-radius: 55rpx; font-size: 29rpx; }
+.action.secondary { width: 267rpx; }
+.action.primary { width: 397rpx; }
+.action .icon { margin-right: 12rpx; }
+.action .arrow { margin-left: 12rpx; margin-right: 0; }
+.guide { padding: 32rpx 36rpx 0; }
+.miniature { width: 106rpx; height: 106rpx; border-radius: 26rpx; margin-right: 23rpx; }
+.guide-name { font-weight: 700; font-size: 32rpx; }
+.guide .hint { margin-top: 5rpx; }
+.guide-toggle { font-size: 25rpx; font-weight: 600; color: #b8431d; background: #ffebdf; padding: 18rpx 24rpx; border-radius: 40rpx; }
+.guide-count { color: #d14c20; font-size: 31rpx; font-weight: 650; margin: 65rpx 0 18rpx; }
+.guide-count .hint { font-weight: 400; }
+.guide .progress-track { background: #f3e7dd; }
+.step-title { font-size: 56rpx; font-weight: 750; margin: 52rpx 0 32rpx; letter-spacing: -2rpx; }
+.step-body { font-size: 40rpx; line-height: 1.87; color: #443e36; margin-bottom: 60rpx; }
+.finish { padding: 105rpx 34rpx 0; text-align: center; flex-direction: column; }
+.finish-image { width: 332rpx; height: 332rpx; position: relative; padding: 12rpx; border: 3rpx dashed #ef9d72; border-radius: 50%; }
+.round { border-radius: 50%; }
+.finish-seal { position: absolute; bottom: 3rpx; right: 3rpx; width: 102rpx; height: 102rpx; border: 8rpx double #fff6df; color: white; background: #e54d1d; border-radius: 50%; font-size: 37rpx; font-weight: 750; transform: rotate(-12deg); }
+.finish-name { font-size: 43rpx; font-weight: bold; letter-spacing: -1rpx; margin: 54rpx 0 17rpx; }
+.finish-note { font-size: 28rpx; color: #766c60; margin-bottom: 51rpx; }
+.finish-back { padding: 32rpx 30rpx; color: #817568; font-size: 26rpx; }
+.recipe-name { font-size:43rpx; overflow-wrap:anywhere; word-break:break-all; }
+.stamp-link { flex-shrink:0; margin-left:14rpx; }
+.meal-tags { margin:0 0 22rpx; flex-wrap:wrap; }
+.meal-tags .meal-label { background:#fff0e1; color:#98431e; font-size:24rpx; font-weight:500; padding:10rpx 17rpx; border-radius:15rpx; margin:0 13rpx 7rpx 0; }
+.stock-box, .stock-empty { margin-top:32rpx; background:#ebf4eb; color:#225a40; padding:24rpx; border-radius:24rpx; font-size:26rpx; line-height:1.65; }
+.stock-ratio { font-size:31rpx; font-weight:650; }
+.stock-access { font-size:24rpx; }
+.stock-access .mini { margin-left:7rpx; }
+.stock-track { background:#d7e5d8; border-radius:12rpx; height:10rpx; margin:15rpx 0 18rpx; }
+.stock-fill { border-radius:12rpx; height:100%; background:#33815a; }
+.stock-missing { color:#ad4019; }
+.stock-extra { font-size:25rpx; color:#536452; }
+.stock-help { font-size:23rpx; color:#617764; margin-top:8rpx; }
+.stock-mark { display:inline-block; font-size:22rpx; margin:0 10rpx; border-radius:11rpx; color:#28674c; background:#e2f1e5; padding:4rpx 10rpx; overflow-wrap:anywhere; }
+.ingredients .qty { max-width:38%; overflow-wrap:anywhere; }
+.pair-box { margin-top:22rpx; border-radius:26rpx; background:#eaf3eb; padding:30rpx; }
+.pair-box .note-title,.pair-label { color:#285c41; }
+.pair-box .note-text { color:#364d3a; }
+.pair-row { margin-top:22rpx; background:#fffcf8; border-radius:21rpx; padding:20rpx; }
+.pair-label,.pair-info { font-size:22rpx; }
+.pair-name { font-size:30rpx; font-weight:650; margin:4rpx 0; }
+.pair-info { color:#7a736c; }
+.delete-own { text-align:center; font-size:26rpx; color:#bc4124; padding:36rpx 10rpx; }
+.finish { padding-top:63rpx; }
+.finish-name { word-break:break-all; }
+.finish-pass { padding:27rpx 30rpx 0; color:#b4451a; }

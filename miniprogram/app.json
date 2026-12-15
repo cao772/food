@@ -1,0 +1,11 @@
+{
+  "pages": ["pages/home/home", "pages/detail/detail", "pages/chat/chat", "pages/importer/importer"],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "一口世界",
+    "backgroundColor": "#fffcf8",
+    "backgroundTextStyle": "dark"
+  },
+  "sitemapLocation": "sitemap.json"
+}

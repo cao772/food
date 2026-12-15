@@ -1,0 +1,18 @@
+{
+  "name": "one-bite-world",
+  "version": "0.3.0",
+  "private": true,
+  "description": "一口世界 · 家庭食材库与菜谱小程序",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node tests/run.js",
+    "demo": "node automation/run.js demo",
+    "collect": "node automation/run.js collect",
+    "sample": "node automation/run.js sample",
+    "daily": "node automation/run.js collect --limit 8",
+    "catalog": "node automation/run.js publish",
+    "evaluate": "node automation/evaluate.js",
+    "preview": "node preview/build.js preview/one-bite.html",
+    "start": "node server/index.js"
+  }
+}

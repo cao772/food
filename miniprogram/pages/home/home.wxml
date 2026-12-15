@@ -1,0 +1,269 @@
+<view class="page-body">
+  <view class="navbar" style="padding-top:{{top}}px">
+    <view class="brand row" style="height:{{nav}}px">
+      <image class="mark" src="/assets/icons/brand.png" mode="aspectFill"/>
+      <text class="brand-name">{{heading}}</text>
+    </view>
+  </view>
+  <view style="height:{{nav + top}}px"></view>
+
+  <block wx:if="{{tab === 'explore'}}">
+    <view class="search-row row">
+      <view class="search-box row">
+        <image class="icon" src="/assets/icons/Search-m.png" mode="aspectFill"/>
+        <input class="field" placeholder="搜菜名、食材或国家" value="{{q}}" bindinput="type" confirm-type="search" maxlength="60" placeholder-class="muted" aria-label="搜菜名、食材或国家"/>
+        <view wx:if="{{q}}" class="field-clear center" bindtap="clearQ" aria-label="清除搜索"><image class="icon" src="/assets/icons/X-m.png" mode="aspectFill"/></view>
+      </view>
+      <view class="surprise center" bindtap="surprise" hover-class="pressed" aria-label="随机选一道菜">
+        <image class="icon" src="/assets/icons/Dices-o.png" mode="aspectFill"/>吃什么
+      </view>
+    </view>
+    <block wx:if="{{showHero}}">
+      <view class="cover-wrap">
+        <swiper class="carousel" circular="{{true}}" current="{{current}}" bindchange="swipe">
+          <swiper-item wx:for="{{heroes}}" wx:key="id">
+            <view class="feature" bindtap="open" data-id="{{item.id}}">
+              <image class="fill" src="{{item.pic}}" mode="aspectFill"/>
+              <view class="shade"></view>
+              <view class="feature-tag center"><image class="mini" src="/assets/icons/Sun-a.png" mode="aspectFill"/>{{smart ? item.percent+'% · '+item.headline : item.headline}}</view>
+              <view class="feature-info">
+                <view class="feature-name one-line">{{item.name}}</view>
+                <view class="hero-meta row">
+                  <image class="mini" src="/assets/icons/MapPin-w.png" mode="aspectFill"/><text class="hero-country one-line">{{item.country}}</text>
+                  <text class="divider"></text>
+                  <image class="mini" src="/assets/icons/Clock3-w.png" mode="aspectFill"/>{{item.minutes}} 分钟
+                  <text class="divider"></text>
+                  <image class="mini" src="/assets/icons/ChartNoAxesColumn-w.png" mode="aspectFill"/>{{item.level}}
+                </view>
+              </view>
+              <view class="hero-action center"><image class="icon-lg" src="/assets/icons/ArrowRight-w.png" mode="aspectFill"/></view>
+            </view>
+          </swiper-item>
+        </swiper>
+      </view>
+      <view class="dots center">
+        <view wx:for="{{heroes}}" wx:key="id" class="dot-box center" bindtap="jump" data-index="{{index}}" aria-label="精选第{{index+1}}张">
+          <view class="dot {{index === current ? 'dot-active' : ''}}"></view>
+        </view>
+      </view>
+    </block>
+    <view class="home-pantry row" data-tab="pantry" bindtap="go" wx:if="{{showHero}}">
+      <image class="icon" src="/assets/icons/Refrigerator-a.png" mode="aspectFill"/>
+      <view class="grow">{{inventorySize ? '家里有 '+inventorySize+' 种食材，'+matched+' 道菜主料齐全' : '录入家里的食材，看看今天能做什么'}}</view>
+      <image class="mini" src="/assets/icons/ChevronRight-a.png" mode="aspectFill"/>
+    </view>
+    <view class="section-head row between {{showHero ? '' : 'no-cover'}}">
+      <view class="row">
+        <text class="h2">{{q ? '搜索结果' : inventorySize ? '按家里食材推荐' : '探索风味'}}</text>
+        <text wx:if="{{!showHero}}" class="small-count">{{cards.length}} 道</text>
+      </view>
+      <view class="row filter-link {{isFiltered || filtersOpen ? 'accent' : ''}}" bindtap="toggleFilters">
+        <image class="mini" src="/assets/icons/SlidersHorizontal-{{isFiltered || filtersOpen ? 'a' : 'd'}}.png" mode="aspectFill"/>
+        {{filtersOpen ? '收起' : isFiltered ? '已筛选' : '筛选'}}
+      </view>
+    </view>
+    <view class="row between feed-list" wx:if="{{inventorySize}}">
+      <view wx:for="{{feeds}}" wx:key="*this" class="feed-item {{feed === item ? 'feed-on' : ''}}" bindtap="feedPick" data-value="{{item}}">{{item}}</view>
+    </view>
+    <view class="regions row between">
+      <view wx:for="{{chips}}" wx:key="*this" class="chip center {{(index === 0 ? !region : item === region) ? 'active-chip' : ''}}" data-value="{{item}}" bindtap="selectRegion">{{item}}</view>
+    </view>
+    <view class="filters" wx:if="{{filtersOpen}}">
+      <view class="filter-row row between">
+        <text class="filter-label">难度</text>
+        <view wx:for="{{levels}}" wx:key="*this" class="choice {{(index === 0 ? !level : item === level) ? 'selected' : ''}}" data-value="{{item}}" bindtap="setLevel">{{item}}</view>
+      </view>
+      <view class="filter-row row between">
+        <text class="filter-label">用时</text>
+        <view wx:for="{{times}}" wx:key="*this" class="choice {{item === max ? 'selected' : ''}}" data-value="{{item}}" bindtap="setTime">{{item ? item+'分钟内' : '不限'}}</view>
+      </view>
+      <view class="reset-link" bindtap="reset">清除所有条件</view>
+    </view>
+    <view class="active-line row between" wx:if="{{isFiltered && !filtersOpen}}">
+      <text>{{level || '不限难度'}} · {{max ? max+' 分钟内' : '不限时间'}}</text>
+      <text class="accent" bindtap="reset">重置</text>
+    </view>
+    <view class="empty center" wx:if="{{!cards.length}}">
+      <image class="empty-pic" src="/assets/icons/CookingPot-a.png" mode="aspectFill"/>
+      <view class="h2">没找到符合条件的菜</view>
+      <view class="hint">试试减少一个关键词，或放宽筛选条件。</view>
+      <view class="pill primary" bindtap="reset">查看全部菜谱</view>
+    </view>
+  </block>
+
+  <block wx:if="{{tab === 'pantry'}}">
+    <view class="k-summary row between" bindtap="seeMatches">
+      <view>
+        <view class="k-title">家里有 {{inventorySize}} 种食材</view>
+        <view class="k-caption">{{inventorySize ? '有 '+matched+' 道菜的主料已齐全' : '记下家里有什么，看看今天能做什么'}}</view>
+      </view>
+      <view class="k-go center"><image class="icon" mode="aspectFill" src="/assets/icons/ArrowRight-g.png"/></view>
+    </view>
+    <block wx:if="{{review.length}}">
+      <view class="row between k-top"><view class="h2">核对 {{review.length}} 种食材</view><view class="hint" bindtap="cancelReview">取消</view></view>
+      <view class="hint">{{reviewSource}}。同名食材以本次填写的总量为准。</view>
+      <view class="review-row row" wx:for="{{review}}" wx:key="rowId">
+        <view class="review-item grow">
+          <input class="k-input" value="{{item.name}}" bindinput="reviewEdit" data-field="name" data-index="{{index}}" maxlength="32" placeholder="食材名" aria-label="食材名"/>
+          <view class="k-status">{{item.old}}</view>
+        </view>
+        <input class="k-input note-input" value="{{item.note}}" bindinput="reviewEdit" data-field="note" data-index="{{index}}" maxlength="32" placeholder="数量可不填" aria-label="数量或备注"/>
+        <view class="remove center" bindtap="dropRow" data-index="{{index}}" aria-label="移除此行"><image class="icon" src="/assets/icons/X-m.png" mode="aspectFill"/></view>
+      </view>
+      <view class="k-action primary center" bindtap="confirmReview">确认入库</view>
+    </block>
+    <block wx:if="{{!review.length}}">
+      <view class="row between k-top"><view class="h2">添加食材</view><text class="hint">{{online ? '已连接识别服务' : '本地模式'}}</text></view>
+      <view class="row between k-cameras">
+        <view class="scan-entry center" data-kind="receipt" bindtap="photo"><image class="icon" mode="aspectFill" src="/assets/icons/ReceiptText-o.png"/>拍购物小票</view>
+        <view class="scan-entry center" data-kind="food" bindtap="photo"><image class="icon" mode="aspectFill" src="/assets/icons/Camera-o.png"/>拍食材</view>
+      </view>
+      <view class="k-help" wx:if="{{scanNote || scanning || !online}}">{{scanning ? '正在识别，请稍候…' : scanNote || '照片识别需连接模型服务。现在可直接粘贴小票文字。'}}</view>
+      <textarea class="k-draft" placeholder="每行一种或用逗号分开，如鸡蛋6个、番茄2个。也可以粘贴小票文字。" value="{{draft}}" maxlength="4000" bindinput="draftInput" aria-label="输入食材或小票文字"></textarea>
+      <view class="row between k-bar">
+        <view class="k-example" bindtap="example">试试示例清单</view>
+        <view class="pill primary" bindtap="parseDraft">核对后入库</view>
+      </view>
+      <view class="k-small" wx:if="{{common.length}}">常用食材 · 点一下直接加入</view>
+      <view class="k-tags">
+        <view wx:for="{{common}}" wx:key="*this" class="k-suggest row" bindtap="quickAdd" data-name="{{item}}"><image class="tiny" mode="aspectFill" src="/assets/icons/Plus-d.png"/>{{item}}</view>
+      </view>
+      <block wx:if="{{inventorySize}}">
+        <view class="row between k-top"><view class="h2">我的库存</view><view class="accent" data-tab="chat" bindtap="go">对话更新</view></view>
+        <view wx:for="{{pantry}}" wx:key="name" class="stock-line">
+          <view class="row between" wx:if="{{editIndex !== index}}">
+            <view class="grow stock-name" data-index="{{index}}" bindtap="editStock">
+              <view>{{item.name}}</view><view class="hint">{{item.note || '未记数量'}}</view>
+            </view>
+            <view class="stock-edit" bindtap="editStock" data-index="{{index}}">修改</view>
+            <view class="stock-edit accent" bindtap="usedUp" data-name="{{item.name}}">用完了</view>
+          </view>
+          <block wx:if="{{editIndex === index}}">
+            <view class="row"><input class="k-input grow" value="{{editName}}" bindinput="editNameInput" maxlength="32" placeholder="食材名"/><input class="k-input note-input" value="{{editNote}}" bindinput="editNoteInput" maxlength="32" placeholder="数量或备注"/></view>
+            <view class="row k-save"><view class="stock-edit" bindtap="cancelStock">取消</view><view class="stock-edit accent" bindtap="saveStock">保存</view></view>
+          </block>
+        </view>
+      </block>
+      <block wx:if="{{ideas.length}}">
+        <view class="row between k-top"><view class="h2">今天可以做</view><view class="accent" bindtap="seeMatches">全部推荐</view></view>
+        <view class="idea row" wx:for="{{ideas}}" wx:key="id" data-id="{{item.id}}" bindtap="open">
+          <image class="dish-pic" src="{{item.pic}}" mode="aspectFill"/>
+          <view class="grow idea-title"><view class="one-line">{{item.name}}</view><view class="hint one-line">{{item.missing ? '还缺 '+item.short : '主料齐全，核对辅料和用量'}}</view></view>
+          <text class="k-percent">{{item.percent}}%</text>
+        </view>
+      </block>
+    </block>
+  </block>
+
+  <block wx:if="{{tab === 'recipes'}}">
+    <view class="own-banner">
+      <view class="row between">
+        <view class="own-heading">我会做 <text class="own-total">{{earned}}</text> 道菜</view>
+        <image class="own-seal" src="/assets/icons/Stamp-a.png" mode="aspectFill"/>
+      </view>
+      <view class="own-info">还有 {{waiting}} 道想尝试。做完一道，点亮一张菜卡。</view>
+      <view class="row between own-actions">
+        <view class="own-action primary center" bindtap="importPost" data-mode="post"><image class="mini" src="/assets/icons/Plus-w.png" mode="aspectFill"/>导入菜谱</view>
+        <view class="own-action center handwritten" bindtap="importPost" data-mode="manual">自己写一道</view>
+      </view>
+    </view>
+    <view class="row between shelves">
+      <view wx:for="{{shelves}}" wx:key="id" class="shelf {{shelf === item.id ? 'shelf-on' : ''}}" data-value="{{item.id}}" bindtap="shelfPick">{{item.name}}</view>
+    </view>
+    <view class="empty center own-empty" wx:if="{{!cards.length && shelf !== 'passport'}}">
+      <image class="empty-pic" src="/assets/icons/BookHeart-a.png" mode="aspectFill"/>
+      <view class="h2">{{shelf === 'cooked' ? '点亮你的第一道菜' : shelf === 'own' ? '把私房菜留在这里' : shelf === 'saved' ? '还没有收藏' : '挑一道想学的菜'}}</view>
+      <view class="hint">{{shelf === 'cooked' ? '只收录你确认做过的菜。收藏和导入不会自动点亮。' : shelf === 'own' ? '复制食谱正文导入，或从头把自己的做法写下来。' : '点一下菜谱上的爱心，下次就能从这里找到它。'}}</view>
+      <view wx:if="{{shelf !== 'own'}}" class="pill primary" data-tab="explore" bindtap="go">去选菜</view>
+      <view wx:if="{{shelf === 'own'}}" class="pill primary" bindtap="importPost" data-mode="post">导入菜谱</view>
+    </view>
+  </block>
+
+  <view class="food-grid" wx:if="{{tab === 'explore' || (tab === 'recipes' && shelf !== 'passport')}}">
+    <view wx:for="{{cards}}" wx:key="id" class="card" bindtap="open" data-id="{{item.id}}" hover-class="pressed">
+      <view class="thumb">
+        <view class="match-badge {{item.percent === 100 ? 'ready' : ''}}" wx:if="{{inventorySize}}">主料 {{item.percent}}%</view>
+        <image class="fill" mode="aspectFill" src="{{item.pic}}" lazy-load="{{true}}"/>
+        <view class="heart-hit center" catchtap="like" data-id="{{item.id}}" aria-label="{{item.liked ? '取消收藏' : '收藏'}}{{item.name}}">
+          <view class="heart center"><image class="icon" src="/assets/icons/Heart-{{item.liked ? 'a' : 'd'}}.png" mode="aspectFill"/></view>
+        </view>
+        <view class="visited center" wx:if="{{item.stamped}}"><image class="tiny" mode="aspectFill" src="/assets/icons/Check-w.png"/>做过 {{item.count}} 次</view>
+      </view>
+      <view class="card-name one-line">{{item.name}}</view>
+      <view class="card-meta row"><image class="mini" src="/assets/icons/MapPin-m.png" mode="aspectFill"/><text class="card-country one-line">{{item.country}}</text><text class="sep"></text><image class="mini" src="/assets/icons/Clock3-m.png" mode="aspectFill"/>{{item.minutes}} 分钟</view>
+      <view wx:if="{{inventorySize}}" class="card-extra one-line {{item.missing ? '' : 'green'}}">{{item.missing ? '缺 '+item.short : '主料齐全 · 核对用量'}}</view>
+    </view>
+  </view>
+
+  <block wx:if="{{tab === 'recipes' && shelf === 'passport'}}">
+    <view class="ticket">
+      <view class="ticket-main">
+        <view class="eyebrow">我的环球厨房</view>
+        <view class="travel-numbers row"><text class="big-number">{{stamped}}</text><text class="out-of">/ {{total}} 个国家</text></view>
+        <view class="progress-track"><view class="progress-fill" style="width:{{percent}}%"></view></view>
+      </view>
+      <view class="ticket-end center"><view class="seal center"><image class="seal-pic" src="/assets/icons/Earth-o.png" mode="aspectFill"/><text>一口世界</text></view></view>
+    </view>
+    <view class="passport-intro">{{stamped === total ? '你已经做遍这本菜谱里的所有国家！' : '护照收录内置的 24 道世界菜。私房菜单独集卡。'}}</view>
+    <view wx:for="{{stamps}}" wx:for-item="group" wx:key="region" class="stamp-group">
+      <view class="row between">
+        <text class="h2">{{group.region}}</text><text class="hint">{{group.count}} / {{group.list.length}}</text>
+      </view>
+      <view class="stamp-grid">
+        <view class="stamp-card {{item.stamped ? 'earned' : ''}}" wx:for="{{group.list}}" wx:key="id" data-id="{{item.id}}" bindtap="open">
+          <view class="stamp-photo"><image class="fill" src="{{item.pic}}" mode="aspectFill"/><view class="ink center" wx:if="{{item.stamped}}">{{item.code}}</view></view>
+          <view class="stamp-label">{{item.country}}</view>
+          <view class="stamp-caption">{{item.name}}</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:if="{{tab === 'list'}}">
+    <view class="empty center" wx:if="{{!dishes.length}}">
+      <image class="empty-pic" src="/assets/icons/ShoppingBasket-a.png" mode="aspectFill"/>
+      <view class="h2">今天准备做什么？</view>
+      <view class="hint">在菜谱里选好人数，点“加入采购单”。<view>多道菜用到的同种食材会自动合并。</view></view>
+      <view class="pill primary" data-tab="explore" bindtap="go">去选菜</view>
+    </view>
+    <block wx:if="{{dishes.length}}">
+      <view class="row between list-head">
+        <view class="h2">已选 {{cartCount}} 道菜</view>
+        <view class="clear-cart row" bindtap="clearList"><image class="mini" src="/assets/icons/Trash2-m.png" mode="aspectFill"/>清空</view>
+      </view>
+      <view class="dish" wx:for="{{dishes}}" wx:key="id">
+        <view class="dish-open row" bindtap="open" data-id="{{item.id}}">
+          <image class="dish-pic" src="{{item.pic}}" mode="aspectFill"/>
+          <text class="dish-name">{{item.name}}</text>
+        </view>
+        <view class="stepper row">
+          <view class="step-btn center {{item.people === 1 ? 'disabled' : ''}}" bindtap="adjust" data-id="{{item.id}}" data-delta="-1" aria-label="减少人数"><image class="mini" src="/assets/icons/Minus-d.png" mode="aspectFill"/></view>
+          <text class="step-num">{{item.people}} 人</text>
+          <view class="step-btn center {{item.people === 8 ? 'disabled' : ''}}" bindtap="adjust" data-id="{{item.id}}" data-delta="1" aria-label="增加人数"><image class="mini" src="/assets/icons/Plus-d.png" mode="aspectFill"/></view>
+        </view>
+        <view class="remove center" bindtap="remove" data-id="{{item.id}}" aria-label="移除{{item.name}}"><image class="icon" src="/assets/icons/X-m.png" mode="aspectFill"/></view>
+      </view>
+      <view class="row between grocery-head">
+        <view class="h2">{{remaining ? '还需准备 '+remaining+' 项' : '食材都备齐了'}}</view>
+        <text class="hint">已备 {{checked}} / {{items.length}}</text>
+      </view>
+      <view class="grocery-note">已登记的食材仍需核对用量。总量变化后请重新勾选。</view>
+      <view class="store-bought center" wx:if="{{checked}}" bindtap="storeBought">将已勾选的新食材加入食材库</view>
+      <view class="line row {{item.done ? 'crossed' : ''}}" wx:for="{{items}}" wx:key="key" data-key="{{item.key}}" bindtap="check">
+        <view class="tick center"><image class="mini" wx:if="{{item.done}}" src="/assets/icons/Check-w.png" mode="aspectFill"/></view>
+        <view class="grow">{{item.name}}<text class="in-stock" wx:if="{{item.stocked}}">家里有</text></view>
+        <text class="qty">{{item.amount}}</text>
+      </view>
+    </block>
+  </block>
+
+  <view class="tabbar row">
+    <view wx:for="{{tabs}}" wx:key="key" class="tab center {{tab === item.key ? 'tab-active' : ''}}" bindtap="go" data-tab="{{item.key}}">
+      <view class="tab-icon {{item.key === 'chat' ? 'assistant-icon' : ''}}">
+        <image class="fill" mode="aspectFill" src="/assets/icons/{{item.icon}}-{{item.key === 'chat' ? 'w' : tab === item.key ? 'a' : 'm'}}.png"/>
+        <view wx:if="{{item.key === 'list' && cartCount}}" class="badge center">{{cartCount}}</view>
+      </view>
+      <text>{{item.label}}</text>
+    </view>
+  </view>
+</view>

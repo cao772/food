@@ -1,0 +1,40 @@
+page {
+  background: #fffcf8;
+  color: #29251f;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+view, text, input, textarea, image, swiper, swiper-item { box-sizing: border-box; }
+image { display: block; flex-shrink: 0; }
+.row, .center { display: flex; align-items: center; }
+.center { justify-content: center; }
+.between { justify-content: space-between; }
+.grow { flex: 1; min-width: 0; }
+.navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: #fffcf8; }
+.h2 { font-size: 37rpx; line-height: 1.42; font-weight: 750; letter-spacing: -1rpx; }
+.icon-lg { width: 46rpx; height: 46rpx; }
+.icon { width: 36rpx; height: 36rpx; }
+.mini { width: 27rpx; height: 27rpx; }
+.tiny { width: 22rpx; height: 22rpx; }
+.fill { width: 100%; height: 100%; }
+.pressed { opacity: .8; }
+.muted { color: #928e87; }
+.accent { color: #e14b20; }
+.hint { font-size: 25rpx; color: #77736b; line-height: 1.7; }
+.primary { color: white; background: #e84c20; font-weight: 600; }
+.primary:active { background: #d5451c; }
+.secondary { color: #b53c19; background: #ffede3; font-weight: 600; }
+.pill { display: inline-block; border-radius: 64rpx; padding: 22rpx 48rpx; line-height: 1.4; }
+.sep { width: 5rpx; height: 5rpx; margin: 0 13rpx; background: #aca69f; border-radius: 50%; }
+.progress-track { height: 11rpx; width: 100%; background: #f7d3bb; border-radius: 10rpx; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 10rpx; background: #ec592b; transition: width .25s; }
+.stepper { border: 2rpx solid #eae5de; border-radius: 50rpx; background: #fff; }
+.step-btn { width: 62rpx; height: 60rpx; }
+.step-num { min-width: 58rpx; text-align: center; font-weight: 600; font-size: 26rpx; }
+.disabled { opacity: .35; }
+.line { padding: 21rpx 0; border-bottom: 1rpx solid #eee8e1; font-size: 29rpx; }
+.qty { color: #736b63; font-size: 28rpx; font-variant-numeric: tabular-nums; }
+.one-line { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.green { color:#256442; }
