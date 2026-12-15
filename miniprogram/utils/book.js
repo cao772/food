@@ -1,7 +1,8 @@
 const builtin = require('../data/recipes.js')
 const kitchen = require('./kitchen.js')
 const extra = require('../data/extra.js')
-const library = builtin.concat(extra)
+const edition = require('../data/edition.js')
+const library = builtin.concat(extra, edition)
 const recipes = library.slice()
 
 const catalog = new Map(recipes.map(recipe => [recipe.id, recipe]))
@@ -12,6 +13,7 @@ function byId(id) {
 }
 
 const aliases = [
+  ['包菜', '卷心菜', '圆白菜', '结球甘蓝'], ['去壳生板栗', '生栗子仁', '去皮生栗子仁'],
   ['番茄', '西红柿'], ['樱桃番茄', '圣女果', '小番茄'],
   ['土豆', '马铃薯', '洋芋'], ['玉米', '粟米', '苞米'],
   ['西兰花', '西蓝花', '青花菜'], ['黄瓜', '青瓜'],
@@ -158,4 +160,4 @@ function sanitize(state) {
   }
 }
 
-module.exports = { recipes, builtin, library, extra, register, byId, search, ingredients, basket, sanitize, initial }
+module.exports = { recipes, builtin, library, extra, edition, register, byId, search, ingredients, basket, sanitize, initial }

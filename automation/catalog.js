@@ -62,15 +62,8 @@ function draft(ticket){
     source:raw.sourceSnapshot||raw.sourceUrl,license:raw.license,servings:raw.servings||0,decision:'pending',recipe}
 }
 
-// 只输出已知字段，来源与授权沿用采集记录，不接受草稿里自填的替换链接。
-function finalize(ticket,edit,library){
-  const {raw,match}=ticket
-  check(edit.id===raw.id && edit.decision==='accept' && edit.reviewed===true && valid(edit.reason,600),'缺少复核标识或依据')
-  check(edit.servings===2,'请将用量换算成两人份')
-  check(match.status==='unique','同源变更、同名或高相似条目需单独对照，不可自动发布')
-  checkSource(raw)
-  const r={id:raw.id}
-  const a=edit.recipe
+function validateRecipe(id,a){
+  const r={id}
   for(const [key,max] of Object.entries(fields)){
     check(valid(a[key],max),'请核对字段 '+key)
     r[key]=a[key].trim()
@@ -97,6 +90,17 @@ function finalize(ticket,edit,library){
   check(array(a.steps,30) && a.steps.every(t=>Array.isArray(t) && t.length===2 &&
     valid(t[0],40) && valid(t[1],500)),'步骤须有小标题和正文')
   r.steps=a.steps
+  return r
+}
+
+// 只输出已知字段，来源与授权沿用采集记录，不接受草稿里自填的替换链接。
+function finalize(ticket,edit,library){
+  const {raw,match}=ticket
+  check(edit.id===raw.id && edit.decision==='accept' && edit.reviewed===true && valid(edit.reason,600),'缺少复核标识或依据')
+  check(edit.servings===2,'请将用量换算成两人份')
+  check(match.status==='unique','同源变更、同名或高相似条目需单独对照，不可自动发布')
+  checkSource(raw)
+  const r=validateRecipe(raw.id,edit.recipe)
   Object.assign(r,{sourceLabel:raw.sourceLabel,license:raw.license,
     sourceUrl:publicLink(raw.sourceUrl),sourceFingerprint:fingerprint(raw)})
   r.servings=2
@@ -106,4 +110,4 @@ function finalize(ticket,edit,library){
   check(comparison.status==='unique',comparison.reason+' · '+comparison.targetId)
   return r
 }
-module.exports={stage,draft,finalize}
+module.exports={stage,draft,finalize,validateRecipe,checkSource}

@@ -8,11 +8,11 @@
   <view style="height:{{top + nav}}px"></view>
   <view class="ch-welcome">
     <view class="row between">
-      <view class="row"><image class="ch-hat" src="/assets/icons/ChefHat-a.png" mode="aspectFill"/><text class="ch-mode">{{online ? '在线对话 · AI' : '本地模式 · 规则推荐'}}</text></view>
+      <view class="row"><image class="ch-hat" src="/assets/icons/ChefHat-a.png" mode="aspectFill"/><text class="ch-mode">{{online ? (usb ? '电脑已连接 · AI' : '在线对话 · AI') : '本地模式 · 规则推荐'}}</text></view>
       <text class="ch-total">家有 {{count}} 种食材</text>
     </view>
     <view class="ch-title">今天想吃点什么？</view>
-    <view class="ch-desc">告诉我刚买了什么，或让我帮你选菜。修改食材会先请你确认。</view>
+    <view class="ch-desc">{{usb && !online ? '本地可记食材和选菜。用 USB 连上 Mac，双击「连接厨房助手」即可使用 AI。' : '告诉我刚买了什么，或让我帮你选菜。修改食材会先请你确认。'}}</view>
     <view wx:for="{{prompts}}" wx:key="*this" class="ch-prompt row between" data-prompt="{{item}}" bindtap="ask">
       <text>{{item}}</text><image class="mini" src="/assets/icons/ChevronRight-m.png" mode="aspectFill"/>
     </view>

@@ -29,6 +29,7 @@ try{
     fs.mkdirSync(path.dirname(p(f)),{recursive:true})
     fs.copyFileSync(path.resolve(__dirname,'..',f),p(f))
   }
+  fs.writeFileSync(p('miniprogram/data/edition.js'),'module.exports = []')
   fs.mkdirSync(p('automation/inbox'))
   const target=p('miniprogram/data/extra.js')
   const initial='module.exports = []\n'
@@ -76,6 +77,25 @@ try{
   assert.ok(!actual.includes('never-public'))
   assert.equal(cli('publish').published.length,0)
   assert.equal(fs.readFileSync(target,'utf8'),actual)
+  // Four well-formed approvals in one round must roll back as a batch.
+  const four=['山药','莲藕','冬瓜','青笋'].map((name,i)=>({...dish,name:name+'片',
+    sourceUrl:'https://example.org/vegetables/'+i,ingredients:[[name,200,'克']],
+    steps:[['蒸熟',name+'切片后蒸熟。']]}))
+  write(input,four)
+  const ids=cli('collect --offline').batches[0].tickets
+  assert.equal(ids.length,4)
+  ids.forEach((ticket,i)=>{
+    const draftPath=p('work/drafts/'+ticket+'.json')
+    const next=read(draftPath)
+    write(draftPath,{...next,reviewed:true,decision:'accept',reason:edit.reason,
+      recipe:{...edit.recipe,...four[i],mains:[four[i].ingredients[0][0]]}})
+  })
+  cli('publish',/最多发布 3 道/)
+  assert.equal(fs.readFileSync(target,'utf8'),actual)
+  const lastDraft=p('work/drafts/'+ids[3]+'.json')
+  write(lastDraft,{...read(lastDraft),reviewed:false,decision:'pending'})
+  assert.equal(cli('publish').published.length,3)
+  assert.equal(cli('publish').published.length,0)
   fs.writeFileSync(p('work/running.lock'),'test')
   cli('collect --offline',/任务锁/)
   assert.equal(fs.readFileSync(p('work/running.lock'),'utf8'),'test')

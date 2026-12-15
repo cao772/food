@@ -4,6 +4,7 @@ const toast = document.getElementById('toast')
 const dialog = document.getElementById('question')
 const cache = Object.create(null)
 const store = new Map()
+const handledClicks = new WeakSet()
 const pages = []
 let toastTimer, queued = false, visiblePage = null
 let serial = 0, moving = false, memoryWarning = false
@@ -210,6 +211,9 @@ function patch(parent, children, page) {
       el.setAttribute('role','button')
       el.tabIndex=0
       el.onclick=e=>{
+        // Rendering may reuse an ancestor for another action during this same click.
+        if (handledClicks.has(e)) return
+        handledClicks.add(e)
         if (attrs.catchtap) e.stopPropagation()
         if (currentPage()===page) page[attrs.catchtap||attrs.bindtap]({currentTarget:el,target:e.target,detail:{}})
       }
@@ -303,4 +307,5 @@ window.addEventListener('popstate',e=>{
   trimStack(keep)
   for (const entry of next.slice(keep)) openPage(entry)
 })
+/* platform adapter */
 openPage(parseUrl(routes[0]),'replaceState')

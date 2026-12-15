@@ -1,5 +1,6 @@
 const book = require('./book.js')
 const { canon } = require('./kitchen.js')
+const drawPlate = require('./plate.js')
 const key = 'onebite.world.v2'
 const legacy = 'onebite.world.v1'
 let memory = null
@@ -129,8 +130,18 @@ function takeTab() {
   pendingTab=null
   return tab
 }
-function thumb(id) {
-  return /^(?:mine\d+|dish[a-f0-9]{16})$/.test(id) ? '/assets/icons/own.png' : '/assets/food/'+id+'.jpg'
+// 仅首发菜谱有本地照片，日后新增的 ID 不自动拼成不存在的图片路径。
+const photos = new Set(book.builtin.map(recipe=>recipe.id))
+function imageFor(id,slot='cover') {
+  if (typeof wx==='undefined') return ''
+  const saved=wx.personalPhoto && wx.personalPhoto(id,String(slot))
+  const files=wx.gallery && wx.gallery[id]
+  return saved || (files && files[slot] && files[slot].key) || ''
 }
-function cover(id) { return features.includes(id)?'/assets/food/'+id+'-wide.jpg':thumb(id) }
-module.exports={load,save,toast,favorite,navbar,showTab,takeTab,features,cover,thumb,stamp,saveRecipe,removeRecipe,updateStock,setPantry}
+function thumb(id) {
+  if (imageFor(id)) return imageFor(id)
+  return photos.has(id) ? '/assets/food/'+id+'.jpg' : '/assets/icons/own.png'
+}
+function plate(recipe,mains) { return photos.has(recipe.id) || imageFor(recipe.id) ? null : drawPlate(recipe,mains) }
+function cover(id) { return !imageFor(id) && features.includes(id)?'/assets/food/'+id+'-wide.jpg':thumb(id) }
+module.exports={load,save,toast,favorite,navbar,showTab,takeTab,features,cover,thumb,plate,imageFor,stamp,saveRecipe,removeRecipe,updateStock,setPantry}

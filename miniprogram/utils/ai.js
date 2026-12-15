@@ -5,6 +5,7 @@ const MAX_BYTES = 3 * 1024 * 1024
 const approved = {chat:false, post:false}
 
 function enabled() {
+  if (typeof wx !== 'undefined' && wx && wx.usbConnected) return wx.usbConnected()
   return !!(typeof wx !== 'undefined' && wx && typeof wx.request === 'function' &&
     /^(?:https:\/\/[^/\s]+|http:\/\/127\.0\.0\.1(?::\d+)?)\//.test(SERVICE_URL))
 }
@@ -22,7 +23,7 @@ function consent(kind) {
   return new Promise((resolve,reject) => {
     wx.showModal({
       title: photo ? '上传图片识别？' : '使用在线模型？',
-      content: data + '将通过小程序后端发送给配置的模型服务。' +
+      content: data + (wx.usbConnected ? '将经 USB 连接的电脑发给模型服务，可能消耗额度。' : '将通过小程序后端发送给配置的模型服务。') +
         (photo ? '请先遮住姓名、地址、付款码和订单号等隐私信息。'
           : '请勿提供隐私信息。确认后本次运行的同类请求不再重复提示。'),
       confirmText: photo ? '上传识别' : '同意发送',
@@ -101,7 +102,7 @@ function pick() {
         if (file.size>MAX_BYTES) return reject(new Error('图片超过 3 MB，请裁剪或压缩后重试。'))
         resolve(file.tempFilePath)
       },
-      fail(e) { reject(new Error(/cancel/i.test(e.errMsg || '') ? '已取消' : '无法选取照片，请检查相册或相机权限。')) }
+      fail(e) { reject(new Error(e.errMsg==='size' ? '请选取 32 MB 以内的图片。' : /cancel/i.test(e.errMsg || '') ? '已取消' : '无法选取照片，请检查相册或相机权限。')) }
     })
   })
 }

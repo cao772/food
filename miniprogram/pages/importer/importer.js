@@ -6,13 +6,13 @@ const goTop = () => wx.pageScrollTo({ scrollTop:0, duration:0 })
 
 Page({
   data:{
-    top:0, nav:46, stage:'source', online:false, busy:false, error:'',
+    top:0, nav:46, stage:'source', online:false, usb:false, busy:false, error:'',
     source:'', name:'', country:'', minutes:'', ingredients:'', steps:'', tip:'',
     review:null, portions:[], directions:[], hasDraft:false, fromText:false
   },
   onLoad(query) {
     this.setData(Object.assign({},local.navbar(), {
-      online:ai.enabled(), stage:query && query.mode==='manual' ? 'edit' : 'source'
+      online:ai.enabled(), usb:!!wx.usbConnected, stage:query && query.mode==='manual' ? 'edit' : 'source'
     }))
   },
   onUnload() { this.left = true },

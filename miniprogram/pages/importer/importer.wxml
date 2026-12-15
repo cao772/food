@@ -14,7 +14,7 @@
   <view wx:if="{{error}}" class="ic-alert">{{error}}</view>
   <block wx:if="{{stage==='source'}}">
     <view class="h2">把想做的菜记下来</view>
-    <view class="hint ic-copy">粘贴小红书等平台上你有权使用的菜谱正文。仅有分享链接时，请先复制帖子的食材和做法。</view>
+    <view class="hint ic-copy">粘贴小红书等平台上你有权使用的菜谱正文。仅有分享链接时，请先复制帖子的食材和做法。{{usb ? '保存后打开详情，可从相册为成品和每一步单独配图。' : ''}}</view>
     <view class="row between">
       <text class="ic-label">菜谱正文</text>
       <view class="ic-link" bindtap="example">填入范例</view>
@@ -31,7 +31,7 @@
       </view>
       <view class="hint">在线识别会把正文或截图发给已配置的模型服务。请先遮住个人信息。</view>
     </block>
-    <view wx:if="{{!online}}" class="hint ic-muted">当前为离线模式。截图识别需要连接模型服务。</view>
+    <view wx:if="{{!online}}" class="hint ic-muted">{{usb ? '本地可提取正文。使用截图时，请用 USB 连接 Mac 并启动「连接厨房助手」。' : '当前为离线模式。截图识别需要连接模型服务。'}}</view>
   </block>
   <block wx:if="{{stage==='edit'}}">
     <view class="h2">{{fromText ? '核对提取结果' : '写下你的做法'}}</view>

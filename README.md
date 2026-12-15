@@ -1,6 +1,13 @@
-# 一口世界 · 家庭菜谱微信小程序
+# 一口世界 · 家庭菜谱 Android App 和微信小程序
 
-从家里的食材出发，发现新菜，复用自己做过的菜。项目含微信原生小程序、离线体验版构建器、可选模型服务和自动化测试。产品规则与场景见同目录的《一口世界_产品需求_v2.md》。
+从家里的食材出发，发现新菜，复用自己做过的菜。Android App 通过本地 WebView 复用小程序页面和业务逻辑。
+
+## 使用 Android 测试版
+
+- 打开「发现 → 有图」，选择「茄子肉煎饼」或「湘祁米夫鸭」可逐步跟图做菜。0.5.0 内置 24 张中餐成品照、18 张步骤照。点图可看大图、摄影来源和许可。「+ 成品图」「+ 步骤图」仅保存到本机，卸载或清除应用数据会丢失个人记录和配图。
+- 「发现 → 博主图文」收录 [底迪的公开目录](https://github.com/chengpeiquan/chengpeiquan.com/blob/64112abe7da2fe5587072abdcea9a2d8cda6fb0d/public/assets/json/cookbook/list/all.json) 中 136 篇文章，127 篇提供小红书入口。点开后由外部应用联网，可能需要登录。索引不计入离线菜谱。「我的菜 → 导入菜谱」支持有权使用的正文，连接助手后可选截图识别。
+- 构建使用 JDK 17+、Android SDK Platform 35、Build Tools 35.0.0 和 Platform Tools，设置 JAVA_HOME 和 ANDROID_HOME。运行 `npm run android:build` 生成 `dist/onebite.apk`。连接一台已授权 USB 调试的 Android 9+ 手机，再运行 `npm run android:install` 覆盖安装。保留本机 `~/.local/share/onebite-signing` 的签名文件，勿上传。
+- 离线浏览、采购和推荐无需密钥。使用在线助手时按 [服务配置](server/README.md) 在 Mac 准备好 `server/.env`，使用 Node.js 22，连接手机并双击「连接厨房助手.command」。终端保持打开，断开后可再次双击。实际模型请求可能消耗额度。
 
 ## 先跑一轮
 
@@ -12,7 +19,7 @@
 | 补充不同国家的菜谱 | [登记已获准的多语言网页](docs/SOURCES.md) |
 | 检查首次入库与重跑效果 | [15 份真实样本记录](docs/VALIDATION.md) |
 
-初始版本共 27 道菜，覆盖 24 个国家。美食护照固定记录最初 24 道代表菜。增量菜可被搜索、推荐、收藏、打卡和加入采购单，暂无独立照片，沿用通用封面。自动采集不修改个人食材或打卡记录。
+0.5.0 内置 110 道菜，覆盖 44 个国家，其中中餐 67 道、30 分钟以内 87 道。美食护照固定记录最初 24 道代表菜。另有 `miniprogram/data/edition/` 的 80 道 AI 编写家常菜和 6 道经过复核的 HowToCook 菜谱。运行 `npm run audit:catalog` 检查当前数量、来源、重复和推荐结果。
 
 在仓库根目录使用 Node.js 18 或更高版本执行，无需安装包或提供模型密钥。
 
@@ -67,4 +74,4 @@ npm run preview
 - `preview/` 将当前页面源码和本地素材打包为浏览器离线文件，只适配本项目用到的组件。测试用模拟页面和 DOM，无法替代真实浏览器、微信编译及真机测试。
 - `server/` 为可选模型中转服务。本机测试服务没有多用户鉴权，不能直接公开部署。
 
-菜谱为家常版初稿，未经逐道试做。图片由 AI 生成，仅供示意。烹饪温度参考 [FoodSafety.gov](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)。上线前请试做并校对用量、过敏原、步骤与图片，完成微信隐私和设备测试。图标授权见 `LICENSE-lucide.txt`。
+菜谱未经逐道试做。Android 实拍图的作者、来源和许可见 [照片清单](android/photos.json)。原有 AI 示意图和食材插图不计入实拍。烹饪温度参考 [FoodSafety.gov](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)。上线前请试做并校对用量、过敏原、步骤与图片，完成微信隐私和设备测试。图标授权见 `LICENSE-lucide.txt`。

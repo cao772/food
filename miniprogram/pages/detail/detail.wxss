@@ -3,6 +3,14 @@
 .back { position: absolute; left: 10rpx; width: 80rpx; height: 100%; }
 .detail-nav-title { font-size: 32rpx; font-weight: 650; }
 .recipe-pic { margin: 10rpx 32rpx 0; position: relative; height: 408rpx; background: #ede8e0; border-radius: 34rpx; overflow: hidden; }
+.recipe-pic.illustrated { height:338rpx; }
+.cloth { height:100%; background-image:linear-gradient(125deg,#fff4,transparent 60%,#7353300d); }
+.dish-art { position:absolute; right:-20rpx; bottom:-10rpx; width:315rpx; height:315rpx; border-radius:50%; background:#fffaf0 center / 75% no-repeat; box-shadow:0 12rpx 20rpx #67472825,inset 0 0 0 12rpx #fffdf7,inset 0 0 0 16rpx #bc986233; }
+.small-art { background-position:center; background-size:72% 72%; background-repeat:no-repeat; flex-shrink:0; }
+.lead { width:322rpx; margin-left:34rpx; padding-top:32rpx; color:#473421; }
+.lead-title { font-size:25rpx; margin-bottom:10rpx; }
+.lead-row { font-size:30rpx; font-weight:650; line-height:1.8; }
+.lead-amount { max-width:50%; font-size:26rpx; font-weight:500; margin-left:14rpx; }
 .pic-tag { position: absolute; bottom: 26rpx; left: 26rpx; border-radius: 30rpx; color: #fff; background: rgba(27,17,10,.65); padding: 10rpx 20rpx; font-size: 24rpx; }
 .pic-tag .mini { margin-right: 7rpx; }
 .recipe-heart { position: absolute; right: 24rpx; top: 24rpx; background: rgba(255,254,250,.96); width: 80rpx; height: 80rpx; border-radius: 50%; }
@@ -78,3 +86,10 @@
 .finish { padding-top:63rpx; }
 .finish-name { word-break:break-all; }
 .finish-pass { padding:27rpx 30rpx 0; color:#b4451a; }
+
+.step-photo { display:block; width:100%; height:350rpx; margin:16rpx 0 0; border-radius:22rpx; background:#eee8df; object-fit:contain; }
+.follow-photo { height:440rpx; margin:0 0 25rpx; }
+.step-counter { margin-left:18rpx; font-size:24rpx; color:#256442; }
+.photo-tools { margin:10rpx 0; gap:12rpx; }
+.photo-info { font-size:22rpx; color:#796f66; overflow-wrap:anywhere; }
+.photo-action { flex-shrink:0; padding:12rpx 16rpx; font-size:24rpx; color:#a74320; border-radius:30rpx; background:#fff0e5; }

@@ -185,11 +185,32 @@ async function boundedJSON(stream,max,status) {
   catch {throw new PublicError(status,errorMessage)}
 }
 
-function createServer(env=process.env,fetcher=fetch) {
+function createKitchen(env=process.env,fetcher=fetch) {
   const config=resolveModel(env)
   // 单机试用采用全局滑动窗口和并发上限，不保存请求内容。
   const recent=[]
   let active=0
+  return {
+    health:{configured:!!config,provider:config?.provider || null},
+    async handle(read) {
+      const now=Date.now()
+      while(recent.length && recent[0]<=now-60000) recent.shift()
+      check(recent.length<20 && active<3,429,'请求较多，请稍后再试。')
+      recent.push(now)
+      active++
+      try { return await model(await read(),config,fetcher) }
+      finally { active-- }
+    }
+  }
+}
+
+function publicFailure(e) {
+  return e instanceof PublicError ? {statusCode:e.status,data:{error:e.message}} :
+    {statusCode:502,data:{error:'模型服务未及时返回结果，请稍后再试。'}}
+}
+
+function createServer(env=process.env,fetcher=fetch) {
+  const kitchen=createKitchen(env,fetcher)
   return http.createServer({requestTimeout:30000,headersTimeout:15000},async(req,res)=>{
     function send(code,body) {
       if(res.destroyed || res.writableEnded) return
@@ -197,23 +218,16 @@ function createServer(env=process.env,fetcher=fetch) {
       res.end(JSON.stringify(body))
     }
     try {
-      if (req.method==='GET' && req.url==='/health') return send(200,{configured:!!config,provider:config?.provider || null})
+      if (req.method==='GET' && req.url==='/health') return send(200,kitchen.health)
       check(req.url==='/v1/kitchen' && req.method==='POST',404,'接口不存在。')
       check(/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']||''),415,'请使用 JSON。')
       check(Number(req.headers['content-length']||0)<=MAX_BODY,413,'图片或请求过大，请先裁剪。')
-      const now=Date.now()
-      while(recent.length && recent[0]<=now-60000) recent.shift()
-      check(recent.length<20 && active<3,429,'请求较多，请稍后再试。')
-      recent.push(now)
-      active++
-      try {
-        const data=await boundedJSON(req.iterator({destroyOnReturn:false}),MAX_BODY,400)
-        send(200,await model(data,config,fetcher))
-      } finally {active--}
+      const data=await kitchen.handle(()=>boundedJSON(req.iterator({destroyOnReturn:false}),MAX_BODY,400))
+      send(200,data)
     } catch(e) {
       req.resume()
-      if(e instanceof PublicError) send(e.status,{error:e.message})
-      else send(502,{error:'模型服务未及时返回结果，请稍后再试。'})
+      const failure=publicFailure(e)
+      send(failure.statusCode,failure.data)
     }
   })
 }
@@ -226,4 +240,4 @@ if(require.main===module) {
     if(!resolveModel(process.env)) console.log('模型配置缺失或冲突，在线接口将返回 503。请检查 server/README.md。')
   })
 }
-module.exports={createServer}
+module.exports={createServer,createKitchen,publicFailure,MAX_BODY}

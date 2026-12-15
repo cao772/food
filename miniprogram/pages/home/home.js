@@ -3,6 +3,10 @@ const local=require('../../utils/local.js')
 const kitchen=require('../../utils/kitchen.js')
 const ai=require('../../utils/ai.js')
 const regions=['亚洲','欧洲','美洲','非洲','大洋洲']
+const collections=[
+  {id:'all',name:'全部'},{id:'china',name:'中式家常'},
+  {id:'fast',name:'30 分快手'},{id:'world',name:'环球风味'}
+]
 const tabs=[
   {key:'explore',label:'发现',icon:'Compass'},
   {key:'pantry',label:'食材库',icon:'Refrigerator'},
@@ -17,7 +21,7 @@ function card(r,s,m){
   return {id:r.id,name:r.name,country:r.country,code:r.code,level:r.level,minutes:r.minutes,liked:s.favorites.includes(r.id),
     stamped:s.cooked.includes(r.id),count:s.cookLog[r.id]||0,pic:local.thumb(r.id),percent:score.percent,
     missing:score.missing.length,short:score.missing.slice(0,2).map(kitchen.canon).join('、')+(score.missing.length>2?'等':''),
-    occasion:meta.occasion}
+    withPhoto:!!local.imageFor(r.id),occasion:meta.occasion,plate:local.plate(r,meta.mains)}
 }
 function homeTop(){wx.pageScrollTo({scrollTop:0,duration:0})}
 function summary(m){return m.missing.length?'还缺 '+m.missing.length+' 样主料':'主料齐全'}
@@ -26,16 +30,21 @@ const common=['鸡蛋','番茄','鸡腿肉','米饭','西兰花','土豆','牛�
 Page({
   data:{
     top:0,nav:46,tabs,tab:'explore',heading:'一口世界',q:'',region:'',level:'',max:0,
+    collections,collection:'all',filterText:'',
     chips:['全部'].concat(regions),levels:['不限','入门','家常','进阶'],times:[0,20,30,45],
     filtersOpen:false,isFiltered:false,showHero:true,current:0,heroes:[],cards:[],
     total:book.builtin.length,stamps:[],stamped:0,percent:0,cartCount:0,
     dishes:[],items:[],checked:0,remaining:0,
     shelves,shelf:'cooked',earned:0,waiting:0,owned:0,likes:0,
-    pantry:[],common:[],inventorySize:0,matched:0,ideas:[],smart:false,feed:'推荐',
+    pantry:[],common:[],inventorySize:0,matched:0,ideas:[],smart:false,feed:'推荐',usb:false,
     feeds:['推荐','主料齐全','只差一样','没做过'],draft:'',review:[],online:false,scanning:false,scanNote:'',
     editIndex:-1,editName:'',editNote:'',reviewSource:''
   },
-  onLoad(){this.setData(Object.assign(local.navbar(),{online:ai.enabled()}))},
+  onLoad(){
+    const filters=wx.gallery ? collections.concat({id:'photos',name:'有图'}) : collections
+    this.setData(Object.assign(local.navbar(),{online:ai.enabled(),usb:!!wx.usbConnected,collections:filters}))
+  },
+  reading(){if(wx.showReading)wx.showReading(this.data.q.trim())},
   onShow(){
     const tab=local.takeTab()
     if(tab) this.switchTo(tab)
@@ -49,12 +58,23 @@ Page({
     const patch={cartCount:Object.keys(s.cart).length,inventorySize:have,earned:s.cooked.length,
       owned:s.custom.length,likes:s.favorites.length}
     if(d.tab==='explore'){
-      const isFiltered=!!(d.max||d.level)
+      const quick=d.collection==='fast'
+      const isFiltered=!!(d.region||d.level||(d.max&&!quick))
       patch.isFiltered=isFiltered
+      patch.filterText=[d.region,d.level,d.max&&!quick?d.max+' 分钟内':''].filter(Boolean).join(' · ')
       const feed=have?d.feed:'推荐'
       patch.feed=feed
-      patch.showHero=!(d.q.trim()||d.region||isFiltered||d.filtersOpen||feed!=='推荐')
-      const found=book.search({q:d.q,region:d.region,level:d.level,max:d.max})
+      patch.showHero=!(d.q.trim()||d.collection!=='all'||isFiltered||d.filtersOpen||feed!=='推荐')
+      const found=book.search({q:d.q,region:d.region,level:d.level,max:d.max}).filter(r=>{
+        if(d.collection==='photos')return !!local.imageFor(r.id)
+        if(d.collection==='china')return r.country==='中国'
+        if(d.collection==='world')return r.country!=='中国' && r.region!=='私房'
+        return true
+      })
+      if(d.collection==='photos' && !have){
+        const count=r=>r.steps.filter((_,i)=>local.imageFor(r.id,i+1)).length
+        found.sort((a,b)=>count(b)-count(a))
+      }
       const base=have?kitchen.rank(found,s.pantry,s.cooked,{favorites:s.favorites}):found.map(recipe=>({recipe,match:kitchen.match(recipe,[])}))
       patch.matched=base.filter(v=>!v.match.missing.length).length
       patch.cards=base.filter(({recipe,match})=>{
@@ -94,7 +114,10 @@ Page({
       }else patch.cards=(ids[d.shelf]||[]).map(id=>card(book.byId(id),s))
     }
     if(d.tab==='list'){
-      patch.dishes=Object.keys(s.cart).map(id=>({id,name:book.byId(id).name,people:s.cart[id],pic:local.thumb(id)}))
+      patch.dishes=Object.keys(s.cart).map(id=>{
+        const r=book.byId(id)
+        return {id,name:r.name,people:s.cart[id],pic:local.thumb(id),plate:local.plate(r,kitchen.meta(r).mains)}
+      })
       patch.items=book.basket(s).map(v=>Object.assign({},v,{stocked:stock.has(kitchen.canon(v.name))}))
       patch.checked=patch.items.filter(item=>item.done).length
       patch.remaining=patch.items.length-patch.checked
@@ -131,11 +154,17 @@ Page({
   type(e){this.setData({q:e.detail.value,current:0});this.refresh()},
   clearQ(){this.setData({q:''});this.refresh()},
   reset(){
-    this.setData({q:'',region:'',level:'',max:0,filtersOpen:false,current:0,feed:'推荐'})
+    this.setData({q:'',collection:'all',region:'',level:'',max:0,filtersOpen:false,current:0,feed:'推荐'})
     this.refresh();homeTop()
   },
   feedPick(e){this.setData({feed:e.currentTarget.dataset.value,current:0});this.refresh();homeTop()},
   seeMatches(){this.reset();this.switchTo('explore')},
+  selectCollection(e){
+    const collection=e.currentTarget.dataset.value
+    const max=collection==='fast'?30:this.data.collection==='fast'?0:this.data.max
+    this.setData({collection,max,current:0})
+    this.refresh();homeTop()
+  },
   selectRegion(e){
     const name=e.currentTarget.dataset.value
     this.setData({region:name==='全部'?'':name});this.refresh();homeTop()
@@ -145,7 +174,11 @@ Page({
     const name=e.currentTarget.dataset.value
     this.setData({level:name==='不限'?'':name});this.refresh()
   },
-  setTime(e){this.setData({max:Number(e.currentTarget.dataset.value)});this.refresh()},
+  setTime(e){
+    const max=Number(e.currentTarget.dataset.value)
+    const collection=this.data.collection==='fast' && max!==30?'all':this.data.collection
+    this.setData({max,collection});this.refresh()
+  },
   swipe(e){this.setData({current:e.detail.current})},
   jump(e){this.setData({current:Number(e.currentTarget.dataset.index)})},
   draftInput(e){this.setData({draft:e.detail.value})},

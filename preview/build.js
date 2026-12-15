@@ -124,8 +124,19 @@ function styles(file) {
 }
 
 const css = ['app.wxss',...pages.map(p=>p+'.wxss')].map(styles).join('\n')
+const mobile = process.argv.includes('--android')
+if (mobile) images['/assets/icons/brand.png'] = '/brand.png'
+const mobileFile = name => fs.readFileSync(path.join(__dirname,'../android',name),'utf8')
+const {records,reading} = mobile ? require('../android/gallery')(images) : {records:{},reading:[]}
+const adapter = mobile ? [
+  'wx.gallery='+quote(records)+';',
+  'const reading='+quote(reading)+';',
+  mobileFile('runtime.js'),mobileFile('personal.js'),mobileFile('reading.js')
+].join('\n') : ''
 const runtime = fs.readFileSync(path.join(__dirname,'runtime.js'),'utf8')
+  .replace('/* platform adapter */', () => adapter)
 const notices = fs.readFileSync(path.resolve(__dirname,'../LICENSE-lucide.txt'),'utf8')
+  + (mobile ? '\nArticle index · '+mobileFile('NOTICE-chengpeiquan.txt') : '')
 const script = [
   '(() => { "use strict";',
   'const assets = '+quote(images)+';',
@@ -140,7 +151,7 @@ const html = `<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:${mobile ? " 'self' blob:" : ''}; connect-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fffcf8">
 <title>一口世界 · 环球菜谱</title>
@@ -175,6 +186,7 @@ wx-slide[data-active] {opacity:1;pointer-events:auto;z-index:1}
 #question button:last-child {background:#e64d23;color:#fff}
 @media (prefers-reduced-motion: reduce) {wx-slide {transition:none}}
 ${css}
+${mobile ? '.brand .mark{border-radius:25%;margin-right:11px}'+mobileFile('reading.css') : ''}
 </style>
 </head>
 <body>

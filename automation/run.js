@@ -3,7 +3,7 @@ const fs=require('node:fs')
 const path=require('node:path')
 const {stage,draft,finalize}=require('./catalog')
 const {evaluate}=require('./evaluate')
-const builtin=require('../miniprogram/data/recipes')
+const builtin=require('../miniprogram/data/recipes').concat(require('../miniprogram/data/edition'))
 const root=path.resolve(__dirname,'..')
 const home=path.resolve(process.env.FOOD_HOME || path.join(root,'.food'))
 const file=(...parts)=>path.join(home,...parts)
@@ -117,6 +117,7 @@ function publish(state,extra){
     const edit=load(file('drafts',id+'.json'))
     if(edit?.reviewed!==true)continue
     try{
+      if(additions.length>=3)throw Error('单轮最多发布 3 道，请保留其余草稿待下轮复核')
       const r=finalize(ticket,edit,library)
       library.push(r)
       additions.push(r)

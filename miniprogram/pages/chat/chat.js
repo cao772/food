@@ -16,7 +16,7 @@ function card({recipe:r, match:m}, state) {
 
 Page({
   data:{
-    top:0, nav:46, online:false, busy:false, draft:'', count:0, messages:[],
+    top:0, nav:46, online:false, usb:false, busy:false, draft:'', count:0, messages:[],
     prompts:['买了鸡蛋6个，西红柿2个', '今天能用家里的食材做什么？', '鸡蛋用完了'],
     shortcuts:['家里有什么', '用我会的菜搭配', '没做过的菜']
   },
@@ -25,7 +25,7 @@ Page({
     this.seq=0
     this.history=[]
     this.lastIds=[]
-    this.setData(Object.assign(local.navbar(),{online:ai.enabled(),count:local.load().pantry.length}))
+    this.setData(Object.assign(local.navbar(),{online:ai.enabled(),usb:!!wx.usbConnected,count:local.load().pantry.length}))
   },
   onShow() {
     this.visible=true

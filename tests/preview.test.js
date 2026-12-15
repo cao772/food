@@ -77,7 +77,7 @@ const testScript=js.slice(0,tail)+'Object.assign(out,{wx,pages,currentPage,load}
 // 首次运行保留首发菜谱的精确名次断言。重开时运行含完整增量内容的打包代码。
 const start=testScript.lastIndexOf('openPage(parseUrl(routes[0])')
 assert.ok(start>0)
-const firstRun=testScript.slice(0,start)+"load('data/extra.js').length=0;\n"+testScript.slice(start)
+const firstRun=testScript.slice(0,start)+"load('data/extra.js').length=0;load('data/edition.js').length=0;\n"+testScript.slice(start)
 vm.runInNewContext(firstRun,context)
 const {wx,pages,currentPage,load}=context.out
 const current=()=>currentPage().route
@@ -214,7 +214,7 @@ const restarted=reopened.out.load('utils/local.js').load()
 assert.equal(JSON.stringify(restarted),JSON.stringify(local.load()))
 assert.equal(reopened.out.load('utils/book.js').byId(restarted.cooked[0]).name,restarted.custom[0].name)
 const fullBook=reopened.out.load('utils/book.js')
-const extra=require('../miniprogram/data/extra.js')
+const extra=require('../miniprogram/data/extra.js').concat(require('../miniprogram/data/edition.js'))
 assert.equal(fullBook.library.length,fullBook.builtin.length+extra.length)
 assert.equal(JSON.stringify(fullBook.library.slice(fullBook.builtin.length)),JSON.stringify(extra))
 for (const recipe of extra) assert.ok(fullBook.byId(recipe.id))

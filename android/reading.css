@@ -1,0 +1,11 @@
+#reading { padding:0; border:0; width:min(430px,95vw); max-height:88dvh; background:#fffcf8; color:#29251f; border-radius:22px; overscroll-behavior:contain; }
+#reading::backdrop { background:#21191299 }
+#reading .reading-nav { padding:12px 19px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; background:#fffcf8; border-bottom:1px solid #eee8e1; }
+#reading button { background:#f3f0ea; border:0; color:#7b4830; font:inherit; font-size:14px; border-radius:20px; padding:9px 14px; }
+#reading .reading-body { padding:0 19px 20px; font-size:16px; line-height:1.5 }
+#reading .reading-body img { width:100%; max-height:60dvh; object-fit:contain; margin-top:16px; border-radius:14px }
+#reading .article { padding:16px 0; border-bottom:1px solid #eee8e1 }
+#reading .article strong { display:block; margin-bottom:10px }
+#reading p { color:#72685e; font-size:14px; overflow-wrap:anywhere }
+#reading .link { margin:0 8px 0 0; color:#bd411b; background:#ffebe0 }
+#reading input { background:#f3f0ea; border-radius:20px; width:100%; padding:10px 16px; }

@@ -3,6 +3,7 @@
     <view class="brand row" style="height:{{nav}}px">
       <image class="mark" src="/assets/icons/brand.png" mode="aspectFill"/>
       <text class="brand-name">{{heading}}</text>
+      <view wx:if="{{usb && tab === 'explore'}}" class="reading-link" bindtap="reading">博主图文 ↗</view>
     </view>
   </view>
   <view style="height:{{nav + top}}px"></view>
@@ -23,7 +24,11 @@
         <swiper class="carousel" circular="{{true}}" current="{{current}}" bindchange="swipe">
           <swiper-item wx:for="{{heroes}}" wx:key="id">
             <view class="feature" bindtap="open" data-id="{{item.id}}">
-              <image class="fill" src="{{item.pic}}" mode="aspectFill"/>
+              <image wx:if="{{!item.plate}}" class="fill" src="{{item.pic}}" mode="aspectFill"/>
+              <view wx:if="{{item.plate}}" class="cloth feature-cloth" style="background-color:{{item.plate.cloth}}">
+                <view class="dish-art" style="{{item.plate.art}}"></view>
+                <view class="plate-key one-line">{{item.plate.label}}</view>
+              </view>
               <view class="shade"></view>
               <view class="feature-tag center"><image class="mini" src="/assets/icons/Sun-a.png" mode="aspectFill"/>{{smart ? item.percent+'% · '+item.headline : item.headline}}</view>
               <view class="feature-info">
@@ -55,7 +60,7 @@
     <view class="section-head row between {{showHero ? '' : 'no-cover'}}">
       <view class="row">
         <text class="h2">{{q ? '搜索结果' : inventorySize ? '按家里食材推荐' : '探索风味'}}</text>
-        <text wx:if="{{!showHero}}" class="small-count">{{cards.length}} 道</text>
+        <text class="small-count">{{cards.length}} 道</text>
       </view>
       <view class="row filter-link {{isFiltered || filtersOpen ? 'accent' : ''}}" bindtap="toggleFilters">
         <image class="mini" src="/assets/icons/SlidersHorizontal-{{isFiltered || filtersOpen ? 'a' : 'd'}}.png" mode="aspectFill"/>
@@ -65,10 +70,14 @@
     <view class="row between feed-list" wx:if="{{inventorySize}}">
       <view wx:for="{{feeds}}" wx:key="*this" class="feed-item {{feed === item ? 'feed-on' : ''}}" bindtap="feedPick" data-value="{{item}}">{{item}}</view>
     </view>
-    <view class="regions row between">
-      <view wx:for="{{chips}}" wx:key="*this" class="chip center {{(index === 0 ? !region : item === region) ? 'active-chip' : ''}}" data-value="{{item}}" bindtap="selectRegion">{{item}}</view>
+    <view class="collections row between {{usb ? 'mobile-filters' : ''}}">
+      <view wx:for="{{collections}}" wx:key="id" class="chip center {{item.id === collection ? 'active-chip' : ''}}" data-value="{{item.id}}" bindtap="selectCollection">{{item.name}}</view>
     </view>
     <view class="filters" wx:if="{{filtersOpen}}">
+      <view class="filter-row regions row between">
+        <text class="filter-label">地区</text>
+        <view wx:for="{{chips}}" wx:key="*this" class="choice {{(index === 0 ? !region : item === region) ? 'selected' : ''}}" data-value="{{item}}" bindtap="selectRegion">{{item}}</view>
+      </view>
       <view class="filter-row row between">
         <text class="filter-label">难度</text>
         <view wx:for="{{levels}}" wx:key="*this" class="choice {{(index === 0 ? !level : item === level) ? 'selected' : ''}}" data-value="{{item}}" bindtap="setLevel">{{item}}</view>
@@ -77,17 +86,17 @@
         <text class="filter-label">用时</text>
         <view wx:for="{{times}}" wx:key="*this" class="choice {{item === max ? 'selected' : ''}}" data-value="{{item}}" bindtap="setTime">{{item ? item+'分钟内' : '不限'}}</view>
       </view>
-      <view class="reset-link" bindtap="reset">清除所有条件</view>
+      <view class="reset-link" catchtap="reset">清除所有条件</view>
     </view>
     <view class="active-line row between" wx:if="{{isFiltered && !filtersOpen}}">
-      <text>{{level || '不限难度'}} · {{max ? max+' 分钟内' : '不限时间'}}</text>
-      <text class="accent" bindtap="reset">重置</text>
+      <text>{{filterText}}</text>
+      <text class="accent" catchtap="reset">重置</text>
     </view>
     <view class="empty center" wx:if="{{!cards.length}}">
       <image class="empty-pic" src="/assets/icons/CookingPot-a.png" mode="aspectFill"/>
       <view class="h2">没找到符合条件的菜</view>
       <view class="hint">试试减少一个关键词，或放宽筛选条件。</view>
-      <view class="pill primary" bindtap="reset">查看全部菜谱</view>
+      <view class="pill primary" catchtap="reset">查看全部菜谱</view>
     </view>
   </block>
 
@@ -113,10 +122,10 @@
       <view class="k-action primary center" bindtap="confirmReview">确认入库</view>
     </block>
     <block wx:if="{{!review.length}}">
-      <view class="row between k-top"><view class="h2">添加食材</view><text class="hint">{{online ? '已连接识别服务' : '本地模式'}}</text></view>
+      <view class="row between k-top"><view class="h2">添加食材</view><text class="hint">{{online ? (usb ? '已连接电脑 · AI' : '已连接识别服务') : '本地模式'}}</text></view>
       <view class="row between k-cameras">
-        <view class="scan-entry center" data-kind="receipt" bindtap="photo"><image class="icon" mode="aspectFill" src="/assets/icons/ReceiptText-o.png"/>拍购物小票</view>
-        <view class="scan-entry center" data-kind="food" bindtap="photo"><image class="icon" mode="aspectFill" src="/assets/icons/Camera-o.png"/>拍食材</view>
+        <view class="scan-entry center" data-kind="receipt" bindtap="photo"><image class="icon" mode="aspectFill" src="/assets/icons/ReceiptText-o.png"/>{{usb ? '选小票照片' : '拍购物小票'}}</view>
+        <view class="scan-entry center" data-kind="food" bindtap="photo"><image class="icon" mode="aspectFill" src="/assets/icons/Camera-o.png"/>{{usb ? '选食材照片' : '拍食材'}}</view>
       </view>
       <view class="k-help" wx:if="{{scanNote || scanning || !online}}">{{scanning ? '正在识别，请稍候…' : scanNote || '照片识别需连接模型服务。现在可直接粘贴小票文字。'}}</view>
       <textarea class="k-draft" placeholder="每行一种或用逗号分开，如鸡蛋6个、番茄2个。也可以粘贴小票文字。" value="{{draft}}" maxlength="4000" bindinput="draftInput" aria-label="输入食材或小票文字"></textarea>
@@ -147,7 +156,8 @@
       <block wx:if="{{ideas.length}}">
         <view class="row between k-top"><view class="h2">今天可以做</view><view class="accent" bindtap="seeMatches">全部推荐</view></view>
         <view class="idea row" wx:for="{{ideas}}" wx:key="id" data-id="{{item.id}}" bindtap="open">
-          <image class="dish-pic" src="{{item.pic}}" mode="aspectFill"/>
+          <image wx:if="{{!item.plate}}" class="dish-pic" src="{{item.pic}}" mode="aspectFill"/>
+          <view wx:if="{{item.plate}}" class="dish-pic cloth" style="background-color:{{item.plate.cloth}};{{item.plate.art}}"></view>
           <view class="grow idea-title"><view class="one-line">{{item.name}}</view><view class="hint one-line">{{item.missing ? '还缺 '+item.short : '主料齐全，核对辅料和用量'}}</view></view>
           <text class="k-percent">{{item.percent}}%</text>
         </view>
@@ -183,7 +193,12 @@
     <view wx:for="{{cards}}" wx:key="id" class="card" bindtap="open" data-id="{{item.id}}" hover-class="pressed">
       <view class="thumb">
         <view class="match-badge {{item.percent === 100 ? 'ready' : ''}}" wx:if="{{inventorySize}}">主料 {{item.percent}}%</view>
-        <image class="fill" mode="aspectFill" src="{{item.pic}}" lazy-load="{{true}}"/>
+        <image wx:if="{{!item.plate}}" class="fill" mode="aspectFill" src="{{item.pic}}" lazy-load="{{true}}"/>
+        <view wx:if="{{item.plate}}" class="cloth thumb-cloth" style="background-color:{{item.plate.cloth}}">
+          <view class="dish-art" style="{{item.plate.art}}"></view>
+          <view wx:if="{{!item.stamped}}" class="plate-key one-line">{{item.plate.label}}</view>
+        </view>
+        <view wx:if="{{item.withPhoto && !item.stamped}}" class="photo-badge">图文</view>
         <view class="heart-hit center" catchtap="like" data-id="{{item.id}}" aria-label="{{item.liked ? '取消收藏' : '收藏'}}{{item.name}}">
           <view class="heart center"><image class="icon" src="/assets/icons/Heart-{{item.liked ? 'a' : 'd'}}.png" mode="aspectFill"/></view>
         </view>
@@ -233,7 +248,8 @@
       </view>
       <view class="dish" wx:for="{{dishes}}" wx:key="id">
         <view class="dish-open row" bindtap="open" data-id="{{item.id}}">
-          <image class="dish-pic" src="{{item.pic}}" mode="aspectFill"/>
+          <image wx:if="{{!item.plate}}" class="dish-pic" src="{{item.pic}}" mode="aspectFill"/>
+          <view wx:if="{{item.plate}}" class="dish-pic cloth" style="background-color:{{item.plate.cloth}};{{item.plate.art}}"></view>
           <text class="dish-name">{{item.name}}</text>
         </view>
         <view class="stepper row">

@@ -29,19 +29,28 @@
 .small-count { font-size: 24rpx; color: #827a72; margin-left: 14rpx; }
 .filter-link { font-size: 26rpx; font-weight: 500; height: 60rpx; }
 .filter-link .mini { margin-right: 9rpx; width: 30rpx; height: 30rpx; }
-.regions { margin: 0 0 26rpx; }
-.chip { padding: 0 22rpx; background: #f3f0ea; border-radius: 40rpx; font-size: 26rpx; height: 62rpx; color: #625d57; }
+.collections { margin: 0 0 26rpx; }
+.chip { padding: 0 29rpx; background: #f3f0ea; border-radius: 40rpx; font-size: 26rpx; height: 64rpx; color: #625d57; }
 .active-chip { background: #ec5125; color: white; font-weight: 600; }
 .filters { padding: 16rpx 20rpx 8rpx; background: #f7f2eb; border-radius: 24rpx; margin-bottom: 24rpx; }
 .filter-row { padding: 8rpx 0; }
 .filter-label { font-size: 25rpx; font-weight: 600; }
 .choice { border-radius: 14rpx; width: 133rpx; font-size: 24rpx; text-align: center; color: #655f58; padding: 13rpx 0; }
+.regions .choice { width: 88rpx; }
 .selected { color: #bb3c16; background: #ffe0ca; font-weight: 600; }
 .reset-link { font-size: 24rpx; color: #a94423; padding: 18rpx 10rpx; text-align: right; }
 .active-line { margin: -4rpx 0 20rpx; font-size: 25rpx; color: #756e66; }
 .food-grid { display: flex; justify-content: space-between; flex-wrap: wrap; }
 .card { width: 332rpx; margin: 0 0 35rpx; }
 .thumb { position: relative; width: 100%; height: 263rpx; background: #f1ebe3; border-radius: 25rpx; overflow: hidden; }
+.cloth { background-position:center; background-size:76% 76%; background-repeat:no-repeat; flex-shrink:0; }
+.thumb-cloth, .feature-cloth { position:relative; height:100%; overflow:hidden; background-image:linear-gradient(125deg,#fff4,transparent 60%,#7353300d); background-size:cover; }
+.dish-art { width:175rpx; height:175rpx; border-radius:50%; background:#fffaf0 center / 75% no-repeat; box-shadow:0 12rpx 20rpx #67472825,inset 0 0 0 9rpx #fffdf7,inset 0 0 0 12rpx #bc986233; }
+.thumb-cloth .dish-art { margin:20rpx auto 0; }
+.plate-key { font-size:23rpx; font-weight:600; color:#57432e; }
+.thumb-cloth .plate-key { padding:12rpx 16rpx 0; text-align:center; }
+.feature-cloth .dish-art { position:absolute; right:-30rpx; top:-16rpx; width:322rpx; height:322rpx; transform:rotate(12deg); }
+.feature-cloth .plate-key { position:absolute; left:32rpx; top:99rpx; max-width:350rpx; font-size:27rpx; }
 .heart-hit { position: absolute; width: 89rpx; height: 89rpx; right: 0; top: 0; }
 .heart { width: 59rpx; height: 59rpx; background: rgba(255,254,250,.94); border-radius: 50%; box-shadow: 0 3rpx 12rpx rgba(0,0,0,.08); }
 .heart .icon { width: 33rpx; height: 33rpx; }
@@ -156,3 +165,8 @@
 .store-bought { padding:21rpx 18rpx; margin:6rpx 0 20rpx; background:#e7f3e8; border-radius:18rpx; color:#26684b; font-size:27rpx; font-weight:600; }
 .in-stock { font-size:21rpx; margin-left:12rpx; border-radius:11rpx; color:#2d634e; background:#deeee5; padding:4rpx 10rpx; }
 .hero-country { max-width:155rpx; }
+
+.reading-link { margin-left:auto; padding:15rpx 34rpx 15rpx 24rpx; font-size:26rpx; font-weight:600; color:#b43d19; }
+.collections.mobile-filters .chip { min-width:0; width:auto; padding:0 16rpx; font-size:24rpx; }
+.collections.mobile-filters { gap:6rpx; }
+.photo-badge { position:absolute; left:14rpx; bottom:14rpx; padding:5rpx 13rpx; color:white; background:#1c281bbb; font-size:21rpx; border-radius:20rpx; }

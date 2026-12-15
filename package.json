@@ -1,9 +1,11 @@
 {
   "name": "one-bite-world",
-  "version": "0.3.0",
+  "version": "0.5.0",
   "private": true,
-  "description": "一口世界 · 家庭食材库与菜谱小程序",
-  "engines": { "node": ">=18" },
+  "description": "一口世界 · 家庭食材库与菜谱 Android App 和微信小程序",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "node tests/run.js",
     "demo": "node automation/run.js demo",
@@ -13,6 +15,10 @@
     "catalog": "node automation/run.js publish",
     "evaluate": "node automation/evaluate.js",
     "preview": "node preview/build.js preview/one-bite.html",
-    "start": "node server/index.js"
+    "start": "node server/index.js",
+    "android:build": "bash android/build.sh",
+    "android:usb": "node --env-file=server/.env server/usb.js",
+    "android:install": "bash android/install.sh",
+    "audit:catalog": "node automation/audit.js"
   }
 }

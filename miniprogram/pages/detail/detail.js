@@ -6,7 +6,7 @@ function top(){wx.pageScrollTo({scrollTop:0,duration:0})}
 
 Page({
   data:{
-    top:0,nav:46,recipe:null,pic:'',people:2,listed:0,liked:false,stamped:false,
+    photosEnabled:false,personalCover:false,hasCover:false,credit:'',photoCount:0,top:0,nav:46,recipe:null,pic:'',plate:null,lead:[],people:2,listed:0,liked:false,stamped:false,
     ingredients:[],step:0,steps:[],cooking:false,done:false,showItems:false,
     meta:{},match:{},haveText:'',missingText:'',extraText:'',inventorySize:0,own:false,count:0,partner:null
   },
@@ -16,16 +16,58 @@ Page({
     if(!r){local.showTab('explore');return}
     const people=state.cart[r.id]||2
     const steps=r.steps.map(([title,body],i)=>({num:i+1,title,body,percent:Math.round((i+1)*100/r.steps.length)}))
+    const meta=kitchen.meta(r)
     this.setData(Object.assign(local.navbar(),{recipe:r,pic:local.cover(r.id),people,steps,
-      meta:kitchen.meta(r),own:r.region==='私房'}))
+      meta,plate:local.plate(r,meta.mains),own:r.region==='私房'}))
     this.sync()
+  },
+  refreshPhotos(){
+    const {recipe:r,meta,steps}=this.data
+    if(!r || !wx.gallery)return
+    const personal=slot=>!!(wx.personalPhoto && wx.personalPhoto(r.id,String(slot)))
+    const files=wx.gallery[r.id]||{}
+    const next=steps.map(t=>({...t,photo:local.imageFor(r.id,t.num),privatePhoto:personal(t.num)}))
+    const c=files.cover
+    this.setData({
+      steps:next,pic:local.cover(r.id),plate:local.plate(r,meta.mains),
+      photosEnabled:!!wx.setPersonalPhoto,personalCover:personal('cover'),hasCover:!!local.imageFor(r.id),
+      photoCount:next.filter(t=>t.photo).length,
+      credit:personal('cover')?'我的照片 · 仅本机':c?'成品参考 · '+c.author+' · '+c.license:''
+    })
+  },
+  async putPhoto(e){
+    const slot=String(e.currentTarget.dataset.slot)
+    if(!wx.setPersonalPhoto || this.picking)return
+    this.picking=true
+    try {
+      await wx.setPersonalPhoto(this.data.recipe.id,slot)
+      local.toast('照片已保存在本机')
+    } catch(err) { if(err.message!=='已取消')local.toast(err.message||'未能保存照片') }
+    finally { this.picking=false }
+  },
+  removePhoto(e){
+    const slot=String(e.currentTarget.dataset.slot)
+    const id=this.data.recipe.id
+    wx.showModal({title:'移除我的照片？',content:'这张本机配图将被删除。内置图片不受影响。',confirmText:'移除',
+      success:res=>{if(res.confirm)wx.removePersonalPhoto(id,slot).catch(err=>local.toast(err.message))}})
+  },
+  viewPhoto(e){
+    if(!wx.viewPhoto)return
+    const slot=String(e.currentTarget.dataset.slot)
+    const r=this.data.recipe, key=local.imageFor(r.id,slot)
+    if(!key)return
+    const credit=wx.gallery[r.id] && wx.gallery[r.id][slot]
+    const title=slot==='cover'?r.name:'第 '+slot+' 步 · '+r.steps[Number(slot)-1][0]
+    wx.viewPhoto(key,title,credit,!!wx.personalPhoto(r.id,slot))
   },
   amounts(people,s){
     const stock=new Map(s.pantry.map(p=>[kitchen.canon(p.name),p]))
-    return book.ingredients(this.data.recipe.id,people).map(v=>{
+    const ingredients=book.ingredients(this.data.recipe.id,people).map(v=>{
       const current=stock.get(kitchen.canon(v.name))
       return Object.assign({},v,{stocked:!!current,stockNote:current?current.note:''})
     })
+    const lead=ingredients.filter(v=>this.data.meta.mains.includes(v.name)).slice(0,3)
+    return {ingredients,lead}
   },
   sync(){
     const r=this.data.recipe
@@ -34,11 +76,15 @@ Page({
     const score=kitchen.match(r,s.pantry)
     const format=values=>values.map(kitchen.canon).join('、')
     const pick=pair(r,s.cooked.map(book.byId),s.pantry)
-    if(pick)pick.pic=local.thumb(pick.id)
+    if(pick){
+      const partner=book.byId(pick.id)
+      pick.pic=local.thumb(pick.id)
+      pick.plate=local.plate(partner,kitchen.meta(partner).mains)
+    }
     this.setData({
       liked:s.favorites.includes(r.id),stamped:s.cooked.includes(r.id),count:s.cookLog[r.id]||0,
       listed:s.cart[r.id]||0,match:score,haveText:format(score.have),missingText:format(score.missing),
-      extraText:format(score.extra),inventorySize:s.pantry.length,ingredients:this.amounts(this.data.people,s),
+      extraText:format(score.extra),inventorySize:s.pantry.length,...this.amounts(this.data.people,s),
       partner:pick
     })
   },
@@ -53,7 +99,7 @@ Page({
   adjust(e){
     const people=this.data.people+Number(e.currentTarget.dataset.delta)
     if(people<1||people>8)return
-    this.setData({people,ingredients:this.amounts(people,local.load())})
+    this.setData({people,...this.amounts(people,local.load())})
   },
   add(){
     const {recipe,people,listed}=this.data
@@ -71,7 +117,7 @@ Page({
   },
   awake(value){if(wx.setKeepScreenOn)wx.setKeepScreenOn({keepScreenOn:value,fail(){}})},
   onHide(){if(this.data.cooking)this.awake(false)},
-  onShow(){this.sync();if(this.data.cooking)this.awake(true)},
+  onShow(){this.sync();this.refreshPhotos();if(this.data.cooking)this.awake(true)},
   onUnload(){this.awake(false)},
   start(e){
     const step=Number(e.currentTarget.dataset.step)||0
@@ -111,7 +157,12 @@ Page({
   deleteOwn(){
     if(!this.data.own)return
     wx.showModal({title:'删除这份私房菜谱？',content:'菜谱和对应的收藏、采购项、打卡将从本机删除，无法撤销。',confirmText:'删除',confirmColor:'#df4d25',
-      success:res=>{if(res.confirm && local.removeRecipe(this.data.recipe.id))local.showTab('own')}})
+      success:async res=>{
+        const id=this.data.recipe.id
+        if(!res.confirm || !local.removeRecipe(id))return
+        if(wx.removeDishPhotos)try{await wx.removeDishPhotos(id)}catch(_){local.toast('本机配图清理失败')}
+        local.showTab('own')
+      }})
   },
   learned(){local.showTab('learned')},
   passport(){local.showTab('passport')},

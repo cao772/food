@@ -1,0 +1,421 @@
+{
+  "kungpao": {
+    "cover": {
+      "caption": "宫保鸡丁",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/meat_dish/宫保鸡丁/宫保鸡丁.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "8d57e6bb1ef4787db6ec601b4d42a9a67cb889f8",
+      "sha256": "48fe1f306dbf6efcf1406283526a8065b9707b5542c41eacd9cee347c5910bfe"
+    }
+  },
+  "veg-torn-cabbage": {
+    "1": {
+      "caption": "分出厚梗",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/vegetable_dish/手撕包菜/2.jpeg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "3f8522da58ef5a2486cb0a4399154e8862df1005",
+      "sha256": "e5d9bd04e5516d3adc9920aa8e5a94c1321d0d637d4d4a0369222d7be191176f"
+    }
+  },
+  "veg-blanched-choy-sum": {
+    "cover": {
+      "caption": "白灼菜心",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/vegetable_dish/白灼菜心/白灼菜心.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "19196c817bb09d3dd41898116e80a72bd810cff5",
+      "sha256": "276918135b18bf029123c5dad9d630f798933eac1f798e8539f77d2ee9d3a673"
+    }
+  },
+  "veg-braised-winter-melon": {
+    "1": {
+      "caption": "切大块",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/vegetable_dish/红烧冬瓜/1.jpeg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "9c39ef9de192f0a4e701a5e93511241b1ca73fa9",
+      "sha256": "f73620c242e1c5dd656816953055ad1df62b2e7b60db841345afc298a754febb"
+    },
+    "cover": {
+      "caption": "红烧冬瓜",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/vegetable_dish/红烧冬瓜/2.jpeg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "ac444465735293c6356119a99333effb53309622",
+      "sha256": "051aeb428706000df1c846a83bf5b1f91d12c2d45aa07bc6df4a2232b2538b6d"
+    }
+  },
+  "veg-tiger-peppers": {
+    "cover": {
+      "caption": "虎皮青椒",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/vegetable_dish/虎皮青椒/虎皮青椒.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "eb54257ef8308490eaf7a7fb8f73043759dc05fc",
+      "sha256": "4f35a3024d44397681af190ef3ee089583b3fde66ab0e8c8b2a1a3a3a6db6c5c"
+    }
+  },
+  "veg-steamed-eggs": {
+    "cover": {
+      "caption": "蒸水蛋",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/vegetable_dish/鸡蛋羹/鸡蛋羹.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "ec09d0a442a273aff69d9f5e2a867a422b40680b",
+      "sha256": "40599fe36765a54dfa4a0b1ee47947027877e45b7a6e3dd9dcd766b9fc68790b"
+    }
+  },
+  "meat-twice-cooked-pork": {
+    "2": {
+      "caption": "切片分段",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/meat_dish/回锅肉/1.jpeg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "319e07c23c38d5e0bdcbe9e408710231e1c83c93",
+      "sha256": "642bd28358bab6f52c1883b2aad17306f1089e82b3676b3a709a76363c011ce2"
+    },
+    "cover": {
+      "caption": "蒜苗回锅肉",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/meat_dish/回锅肉/2.jpeg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "b8f8355a328a2e58a6e1f647102ca1c95518b2df",
+      "sha256": "3653f1754b6524097ab6dcd71b072d000a054551c4d8ccc352c12a049a041b80"
+    }
+  },
+  "meat-sweet-sour-ribs": {
+    "3": {
+      "caption": "焖至酥软",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/meat_dish/糖醋排骨/1.jpeg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "62a3cabf26dff9b8241b516ad96c633f068c9532",
+      "sha256": "75b986279293d5e67bc8962be8de624634afe7ee3404a2bccf50b1910ea9b3e8"
+    },
+    "cover": {
+      "caption": "糖醋排骨",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/meat_dish/糖醋排骨/2.jpeg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "bc90ec4c18244f30644c1f57486f16390b446c11",
+      "sha256": "5bf9ec6349b1f97e7faaefe6dd4a1226467a99d8e6c6ca092c2ad9b46372d13e"
+    }
+  },
+  "meat-black-pepper-beef": {
+    "cover": {
+      "caption": "黑椒牛柳",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/meat_dish/黑椒牛柳/黑椒牛柳.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "a7a0cad72e9cb744d179872839ea485c0e89dd1f",
+      "sha256": "0d73ea96e97c68a40ea925c8904f8a7738ec6231c6ef4f60431961a1a3449960"
+    }
+  },
+  "meat-steamed-bass": {
+    "1": {
+      "caption": "开腹展平",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/aquatic/清蒸鲈鱼/改刀.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "2bfb930e82de49b34daaf18dad97a008f05d7a6a",
+      "sha256": "e111ae017e50b76ecabfa37c6bf2a5262417c5495e8b5be5f779fb2b47ba004a"
+    },
+    "2": {
+      "caption": "葱姜垫盘",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/aquatic/清蒸鲈鱼/摆盘.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "ed8182c32680a98a0812eb96c49f753d60b118d8",
+      "sha256": "e859b0421d8b6425b98e635aa5a8fe8f665dcea7eec8d1a966f828a008147479"
+    },
+    "cover": {
+      "caption": "葱油清蒸鲈鱼",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/aquatic/清蒸鲈鱼/清蒸鲈鱼.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "fca4aa841113924eeba47334179054f7378abce2",
+      "sha256": "ab91825f532e4be0fee1e9bd8cb2feaabb55777a43d9f8abbda7451498f14281"
+    }
+  },
+  "meat-cucumber-chicken": {
+    "3": {
+      "caption": "切瓜撕鸡",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/meat_dish/凉拌鸡丝/凉拌鸡丝_撕.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "da45d79e869193f0fdba0f37d9c1a47a566aa211",
+      "sha256": "86dd28431d3fbc6a1fe8b8e913dc37b1d0f31e4e82f65bda2aceec0962ecd113"
+    }
+  },
+  "meat-tomato-brisket": {
+    "4": {
+      "caption": "炖软土豆",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/meat_dish/西红柿土豆炖牛肉/abaaba_1.png",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "e4630fdf5cac1b8fd7e55f3a25a4a99a7be7cb1d",
+      "sha256": "4feb497483cff7d21a03c09f946c5fed7c8146396f08eb782c1f205665ac36b8"
+    }
+  },
+  "dishb8e4bc8df1a63dfe": {
+    "1": {
+      "caption": "备好茄片和肉片",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/staple/茄子肉煎饼/1茄片肉片.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "781fa15a66f6defac6f76174a4096d8f902bec1a",
+      "sha256": "c3ddda4e399a267b9a44484952f960f4b7cdeeef859ed923ef9647c9ff7f0ee8"
+    },
+    "2": {
+      "caption": "混合两种粉",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/staple/茄子肉煎饼/3米粉面粉鸡蛋.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "17c7703dca9961be69bbce8de673d8ccdafa9dc4",
+      "sha256": "80f64e4e58233d6abd1ead7af03873ffe2fa4c2c4cd7af29c513719dd3e452ad"
+    },
+    "3": {
+      "caption": "调糊挂浆",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/staple/茄子肉煎饼/4混合.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "471c4bdf4b26b0d2bd27b1b761005553e7ab750e",
+      "sha256": "3c497f60ccfb7b2ae1c92c917033af048556da157426b01086ac44ca4c15d893"
+    },
+    "4": {
+      "caption": "小火温锅",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/staple/茄子肉煎饼/5起锅烧油.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "1ba3b75a9555a8ae1ed839f3939681962868325f",
+      "sha256": "2c46321abcbb74b4e8c37602835838dc3498bf51228be03859303c800db3ce05"
+    },
+    "5": {
+      "caption": "逐片下锅",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/staple/茄子肉煎饼/6开始煎.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "9a8dfed5db2932cd058eaeea820eac389117f405",
+      "sha256": "ef33240bfa7b59b085170929bc6690dd54a074e352716eabc7a5f9f61c9dac8f"
+    },
+    "6": {
+      "caption": "煎透调味",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/staple/茄子肉煎饼/7撒盐准备起锅.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "545bd6fa0e9064a587330ec5938eacf8debae3d1",
+      "sha256": "414fea5523ce1f5651464b519e5ac6c69323810f70299518152360cc4b4c2fb8"
+    },
+    "cover": {
+      "caption": "茄子肉煎饼",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/staple/茄子肉煎饼/茄子肉煎饼.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "2c43b23cc768bceb167bb223cf28ce84d44ad24a",
+      "sha256": "938f3df0422384697d6cb3db51970c5293857c8071c785235e2888970d00b16f"
+    }
+  },
+  "dish45c4b48706c9dc95": {
+    "1": {
+      "caption": "拌香米粉",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/meat_dish/湘祁米夫鸭/step①：准备米粉.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "638c8b2bc7a0128f5fbf1cdd53614ce6175f7356",
+      "sha256": "63aa237baa6ced3dca6caf5541b8a79aedb3e672a3b4506ab402d9568f44644f"
+    },
+    "2": {
+      "caption": "煸香鸭块",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/meat_dish/湘祁米夫鸭/step②：煸炒鸭子.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "9f8263074c59085c6fb54c0306ed2e16847a2c52",
+      "sha256": "d300a5c83926b27fe551497f4eb5e041ea0dd8dd8a6444cc13243bdbf8e5152f"
+    },
+    "3": {
+      "caption": "小火裹粉",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/meat_dish/湘祁米夫鸭/step③：米粉裹鸭.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "c7342ecd5d751b7db82f1e6509a04835bb0714f7",
+      "sha256": "4747d9d4e62a0b9016f851d1e40888eda9fa632201ff938f5651806ae5b6a5ee"
+    },
+    "4": {
+      "caption": "隔水蒸透",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/meat_dish/湘祁米夫鸭/step④：高压锅蒸煮.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "c07681e9b536aacd79a999ffcd7affc78a8e5037",
+      "sha256": "e8779c2fce2d3d14773e07b537530737221798d65e6021aa6f767e04a4b4df54"
+    },
+    "cover": {
+      "caption": "湘祁米夫鸭",
+      "author": "Anduin2017/HowToCook",
+      "license": "Unlicense",
+      "url": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/dishes/meat_dish/湘祁米夫鸭/湘祁米夫鸭.jpg",
+      "licenseUrl": "https://github.com/Anduin2017/HowToCook/blob/d9766cbec47531dd500a3b4585a2d89115606c2e/LICENSE",
+      "blob": "e8114b0635799d913d3a9f502dadd088c242dc83",
+      "sha256": "36990e18a7ebfabd859b4d3399803e4a04d5c845339f1a95a1820e9f49e31396"
+    }
+  },
+  "dish646ba95423d80c5d": {
+    "cover": {
+      "caption": "西红柿炒鸡蛋",
+      "author": "Huangdan2060",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Hunan_cuisine%2C_stir-fried_tomato_with_eggs.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sha256": "3b41153656308621904a5691fb27f8005c06e3cef6914e8e6d5929bc7f4f81b2"
+    }
+  },
+  "veg-fermented-tofu-greens": {
+    "cover": {
+      "caption": "腐乳空心菜",
+      "author": "Andy Li",
+      "license": "CC0 1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Stir_Fried_Morning_Glory_with_Salted_Bean_Curd_Sauce_in_Chilli_-_Good_Friends_2023-09-06.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "dc65add1009591ee49aa9d20f64121f6219a257b23e19873b007e141bc352e1c"
+    }
+  },
+  "bowls-scallion-noodles": {
+    "cover": {
+      "caption": "葱油拌面",
+      "author": "Suginami",
+      "license": "CC0 1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%E8%91%B1%E8%8A%B1%E8%91%B1%E6%B2%B9%E6%8B%8C%E9%9D%A2.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "7a93f5c622c77ddab18a4a15eca74dbd214cb86c20f94765ada5ccd9d8f4da97"
+    }
+  },
+  "meat-cola-wings": {
+    "cover": {
+      "caption": "可乐鸡翅",
+      "author": "Suginami",
+      "license": "CC0 1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%8F%AF%E4%B9%90%E9%B8%A1%E7%BF%85_Cola_Jichi.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "1fb01eb421a61860e8fe4f22f7c7b24a64fe89e4ecc40d97583a1b2511e88643"
+    }
+  },
+  "meat-braised-hairtail": {
+    "cover": {
+      "caption": "红烧带鱼",
+      "author": "Fumikas Sagisavas",
+      "license": "CC0 1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Braised_hairtail_fish.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "1a64cdf5d4213de945e8c0107abd55df351e91c566bfcb30060e3ea369e89ecb"
+    }
+  },
+  "bowls-lotus-rib": {
+    "cover": {
+      "caption": "莲藕排骨汤",
+      "author": "Zheng Zhou",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Lotus_Root_Soup.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sha256": "3517134c1c9b8deb58f605718fd0d3ecc65f066344217fb5f00ef2cdb50b2432"
+    }
+  },
+  "bowls-shrimp-fried-rice": {
+    "cover": {
+      "caption": "虾仁蛋炒饭",
+      "author": "Alpha from Melbourne, Australia",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%E8%99%BE%E4%BB%81%E7%82%92%E9%A5%AD_Fried_Rice_with_Shrimp_-_Din_Tai_Fung_AUD13.80_(3732085768).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "sha256": "a84293ead8589f8492776c08da2dd4b3d6f073971a491c53e917138959e26dd7"
+    }
+  },
+  "bowls-century-pork": {
+    "cover": {
+      "caption": "皮蛋瘦肉粥",
+      "author": "Peachyeung316",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:A_century_eggs_and_Pork_Congee_from_Chi_Kee_Congee_Shop.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sha256": "3dfc49e846eec50eb223ae07e3ed6dd08f8c9ef6d4a3aba44ca593344c3895ba"
+    }
+  },
+  "veg-smashed-cucumber": {
+    "cover": {
+      "caption": "蒜香拍黄瓜",
+      "author": "John (johnsember)",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Pai_huang_gua.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "3d1ea0ec81c5804096aa5c979a705cfd9f48474c901dc23285e04449794de640"
+    }
+  },
+  "veg-chive-omelette": {
+    "cover": {
+      "caption": "韭菜煎蛋",
+      "author": "Ngguls",
+      "license": "CC0 1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%E9%9F%AD%E8%8F%9C%E9%B8%A1%E8%9B%8B%E9%A5%BC.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "22c386fdb7b2315781f3c6229c8dfafd6bab8221c7f05c38a4e9ea8bd377e864"
+    }
+  },
+  "meat-pork-eggplant": {
+    "cover": {
+      "caption": "肉末茄子",
+      "author": "midnightbreakfastcafe",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Chinese_Stir-Fry_Eggplant_with_Pork_at_%E4%B8%80%E4%BB%A3%E4%BD%B3%E4%BA%BA%E6%B5%B7%E9%AE%AE%E7%A2%B3%E7%83%A4_in_Taipei.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "ffb0e76533d91e1e3f0089fc550ec0e16e43fff2c6bed91021f089eb12357338"
+    }
+  },
+  "dish9aacff5b7d74b21c": {
+    "cover": {
+      "caption": "响油鳝丝",
+      "author": "N509FZ",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Stir-fried_shredded_eel_with_hot_oil_and_ginger_at_Songhelou_Suzhou_Noodles%2C_Parkview_Green_(20210126165145).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sha256": "40711afdf6ad338dd2c4469f40549ca9c417a6279c55583548965a739930d9d6"
+    }
+  },
+  "dish113d429a5e9a24d7": {
+    "cover": {
+      "caption": "酸辣土豆丝",
+      "author": "bryan... from Taipei, Taiwan",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Food_%E8%92%9C%E9%A6%99%E7%B4%99%E5%8C%85%E9%AD%9A,_%E9%87%91%E7%89%8C%E6%B0%B4%E7%85%AE%E7%89%9B,_%E8%93%89%E5%9F%8E%E5%8F%A3%E6%B0%B4%E9%9B%9E,_%E9%85%B8%E8%BE%A3%E5%9C%9F%E8%B1%86%E7%B5%B2,_%E8%99%8E%E7%9A%AE%E9%9D%92%E6%A4%92%E7%9A%AE%E8%9B%8B,_%E8%80%81%E7%BD%88%E9%A6%99%E5%B7%9D%E5%91%B3%E5%85%92%E5%B7%9D%E8%8F%9C%E9%A4%A8,_%E5%8F%B0%E5%8C%97,_%E5%8F%B0%E7%81%A3,_Taipei,_Taiwan_(47417883161).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "sha256": "e90efcc34add65ebb2765c123b034120967fc5408ae93e9cb9a75a27252084bb"
+    }
+  }
+}

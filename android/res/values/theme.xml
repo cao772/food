@@ -1,0 +1,13 @@
+<resources>
+    <color name="cream">#fffcf8</color>
+    <color name="orange">#fb4e12</color>
+    <style name="AppTheme" parent="@style/BaseTheme"/>
+    <style name="BaseTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/cream</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:statusBarColor">@color/cream</item>
+        <item name="android:navigationBarColor">@color/cream</item>
+        <item name="android:colorAccent">#e84c20</item>
+    </style>
+</resources>
