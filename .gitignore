@@ -1,0 +1,28 @@
+# 本机凭据、调试配置
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!server/.env.example
+*.key
+*.pem
+*.p12
+*.local.json
+project.private.config.json
+.DS_Store
+node_modules/
+*.log
+
+# 个人数据、图片、网页原文及本地运行记录
+.food/
+automation/sources.json
+automation/inbox/
+automation/output/
+receipts/
+uploads/
+private/
+*.sqlite*
+preview/*.html
+/dist/
+*.zip
