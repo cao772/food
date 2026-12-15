@@ -1,4 +1,4 @@
-// node preview/build.js [output.html]
+// node preview/build.js [output.html] [--journal] [--android]
 // 用项目里的 WXML、WXSS、业务 JS 和所有本地图片构建独立的浏览器预览。
 // 仅实现本项目用到的微信组件和接口，模板在构建阶段编译，浏览器不执行输入的字符串。
 'use strict'
@@ -8,7 +8,8 @@ const vm = require('node:vm')
 const { createRequire } = require('node:module')
 const root = path.resolve(__dirname, '../miniprogram')
 const read = src => fs.readFileSync(path.resolve(root, src), 'utf8')
-const output = path.resolve(process.argv[2] || path.join(__dirname, 'demo.html'))
+const journal = process.argv.slice(2).includes('--journal')
+const output = path.resolve(process.argv.slice(2).find(v=>!v.startsWith('--')) || path.join(__dirname, journal?'journal.html':'demo.html'))
 const pages = JSON.parse(read('app.json')).pages
 const quote = JSON.stringify
 
@@ -90,7 +91,10 @@ function emit(n) {
     const tag = tags[n.tag]
     if (!tag) throw new Error('尚未实现的标签：'+n.tag)
     const attrs = Object.keys(p).filter(k=>!k.startsWith('wx:')).map(k=>quote(k)+':'+expression(p[k])).join(',')
-    code = '{tag:'+quote(tag)+',attrs:{'+attrs+'},children:'+kids+'}'
+    const item = p['wx:for-item']||'item'
+    const key = p['wx:for'] && p['wx:key']
+    const id = !key?'':key==='*this' ? item : key===(p['wx:for-index']||'index') ? key : item+'['+quote(key)+']'
+    code = '{tag:'+quote(tag)+(id?',key:'+id:'')+',attrs:{'+attrs+'},children:'+kids+'}'
   }
   if (p['wx:if']) code = '('+expression(p['wx:if'])+'?'+code+':null)'
   if (p['wx:for']) {
@@ -143,6 +147,7 @@ const script = [
   'const modules = {'+modules+'};',
   'const templates = {'+templates+'};',
   'const routes = '+quote(pages)+';',
+  'const showJournal = '+quote(journal)+';',
   runtime, '})();'
 ].join('\n').replace(/<\/(script)/ig, '<\\/$1')
 new vm.Script(script, {filename:'preview.js'})
@@ -151,27 +156,29 @@ const html = `<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:${mobile ? " 'self' blob:" : ''}; connect-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:${mobile ? " 'self'" : ''}; connect-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fffcf8">
-<title>一口世界 · 环球菜谱</title>
+<meta name="theme-color" content="#fffcf6">
+<title>一口世界 · 我的料理手账</title>
 <!-- Icons: Lucide
 ${notices.replace(/--/g,'- -')}
 -->
-<link rel="icon" href="${images['/assets/icons/brand.png'] || 'data:,'}">
+<link rel="icon" href="${images['/assets/journal/cat.jpg'] || images['/assets/icons/brand.png'] || 'data:,'}">
 <style>
 :root {--rpx:min(calc(100vw / 750),calc(430px / 750))}
 * {box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden] {display:none!important}
 html {scrollbar-width:none;overflow-x:clip;-webkit-text-size-adjust:100%}
 ::-webkit-scrollbar {display:none}
-body {margin:0;background:#eeeae5;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-#wx-page {width:100%;max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;overflow-x:clip;background:#fffcf8;box-shadow:0 0 60px #57382018;overflow-anchor:none}
+body {margin:0;background:#f5eee3;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+#wx-page {width:100%;max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;overflow-x:clip;background:#fffcf6;box-shadow:0 0 0 1px #654e3020,0 0 56px #57382012;overflow-anchor:none}
 img {display:inline-block;object-fit:cover;vertical-align:middle;user-select:none;-webkit-user-drag:none}
+img[data-image-mode="aspectFit"] {object-fit:contain}
 input,textarea {border:none;background:transparent;font:inherit;color:inherit;outline:0;padding:0;margin:0;min-width:0;appearance:none}
 textarea {display:block;width:100%;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}
 input::placeholder,textarea::placeholder {color:#98938e}
 [role=button] {cursor:pointer;touch-action:manipulation}
-[role=button]:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {outline:2px solid #d84718;outline-offset:-2px}
+[role=button]:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {outline:2px solid #50765b;outline-offset:-2px}
 [role=button]:active {opacity:.9}
 wx-swiper {display:block;position:relative;overflow:hidden;touch-action:pan-y;user-select:none}
 wx-slide {display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .24s}
@@ -183,7 +190,16 @@ wx-slide[data-active] {opacity:1;pointer-events:auto;z-index:1}
 #question p {font-size:14px;line-height:1.65;color:#746d67;margin:12px 0 20px}
 #question form {display:flex;gap:10px}
 #question button {cursor:pointer;font:inherit;flex:1;background:#f0ebe6;border:none;border-radius:24px;padding:11px;color:inherit}
-#question button:last-child {background:#e64d23;color:#fff}
+#question button:last-child {background:#50765b;color:#fff}
+#photo-view {background:#211e18;color:#fffcf6;border:none;outline:none;width:min(100vw,1050px);height:100vh;height:100dvh;max-width:100vw;max-height:100dvh;padding:0;margin:auto}
+#photo-view::backdrop {background:#211e18f5}
+#photo-view img {width:100%;height:100%;object-fit:contain;cursor:zoom-out}
+#photo-view button,#photo-view span {border:none;position:absolute;border-radius:30px;font:inherit;color:inherit;background:#27251ecc;padding:10px 16px}
+#photo-view button {cursor:pointer;min-width:46px;min-height:46px;font-size:16px}
+#photo-view button:first-of-type {right:16px;top:calc(12px + env(safe-area-inset-top))}
+#photo-view button:nth-of-type(2) {left:12px;top:47%}
+#photo-view button:nth-of-type(3) {right:12px;top:47%}
+#photo-view span {bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:14px}
 @media (prefers-reduced-motion: reduce) {wx-slide {transition:none}}
 ${css}
 ${mobile ? '.brand .mark{border-radius:25%;margin-right:11px}'+mobileFile('reading.css') : ''}
@@ -194,6 +210,8 @@ ${mobile ? '.brand .mark{border-radius:25%;margin-right:11px}'+mobileFile('readi
 <div id="toast" hidden role="status"></div>
 <dialog id="question" aria-labelledby="question-title"><strong id="question-title"></strong><p></p>
 <form method="dialog"><button value="no">取消</button><button value="yes">确定</button></form></dialog>
+<dialog id="photo-view" aria-label="查看菜谱照片"><img alt="菜谱照片"><button type="button">关闭</button>
+<button type="button" aria-label="上一张">‹</button><button type="button" aria-label="下一张">›</button><span aria-live="polite"></span></dialog>
 <script>
 ${script}
 </script>

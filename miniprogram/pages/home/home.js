@@ -21,7 +21,7 @@ function card(r,s,m){
   return {id:r.id,name:r.name,country:r.country,code:r.code,level:r.level,minutes:r.minutes,liked:s.favorites.includes(r.id),
     stamped:s.cooked.includes(r.id),count:s.cookLog[r.id]||0,pic:local.thumb(r.id),percent:score.percent,
     missing:score.missing.length,short:score.missing.slice(0,2).map(kitchen.canon).join('、')+(score.missing.length>2?'等':''),
-    withPhoto:!!local.imageFor(r.id),occasion:meta.occasion,plate:local.plate(r,meta.mains)}
+    withPhoto:!!local.imageFor(r.id),occasion:meta.occasion,own:r.region==='私房',stepCount:r.steps.length,plate:local.plate(r,meta.mains)}
 }
 function homeTop(){wx.pageScrollTo({scrollTop:0,duration:0})}
 function summary(m){return m.missing.length?'还缺 '+m.missing.length+' 样主料':'主料齐全'}
@@ -140,7 +140,10 @@ Page({
     this.switchTo(tab)
   },
   shelfPick(e){this.setData({shelf:e.currentTarget.dataset.value});this.refresh();homeTop()},
-  importPost(e){wx.navigateTo({url:'/pages/importer/importer?mode='+(e.currentTarget.dataset.mode==='manual'?'manual':'post')})},
+  importPost(e){
+    const mode=e.currentTarget.dataset.mode
+    wx.navigateTo({url:'/pages/importer/importer?mode='+(['manual','sample'].includes(mode)?mode:'post')})
+  },
   open(e){this.detail(e.currentTarget.dataset.id)},
   detail(id){if(book.byId(id))wx.navigateTo({url:'/pages/detail/detail?id='+id})},
   surprise(){

@@ -1,7 +1,7 @@
 <view class="page-body">
   <view class="navbar" style="padding-top:{{top}}px">
     <view class="brand row" style="height:{{nav}}px">
-      <image class="mark" src="/assets/icons/brand.png" mode="aspectFill"/>
+      <image class="mark" src="/assets/journal/cat.jpg" mode="aspectFill"/>
       <text class="brand-name">{{heading}}</text>
       <view wx:if="{{usb && tab === 'explore'}}" class="reading-link" bindtap="reading">博主图文 ↗</view>
     </view>
@@ -168,24 +168,34 @@
   <block wx:if="{{tab === 'recipes'}}">
     <view class="own-banner">
       <view class="row between">
-        <view class="own-heading">我会做 <text class="own-total">{{earned}}</text> 道菜</view>
-        <image class="own-seal" src="/assets/icons/Stamp-a.png" mode="aspectFill"/>
+        <view class="grow">
+          <view class="own-heading">我的料理手账</view>
+          <view class="own-info">写下 {{owned}} 道 · 做过 {{earned}} 道 · 想试 {{waiting}} 道</view>
+        </view>
+        <image class="own-seal" src="/assets/journal/cat.jpg" mode="aspectFill"/>
       </view>
-      <view class="own-info">还有 {{waiting}} 道想尝试。做完一道，点亮一张菜卡。</view>
       <view class="row between own-actions">
-        <view class="own-action primary center" bindtap="importPost" data-mode="post"><image class="mini" src="/assets/icons/Plus-w.png" mode="aspectFill"/>导入菜谱</view>
-        <view class="own-action center handwritten" bindtap="importPost" data-mode="manual">自己写一道</view>
+        <view class="own-action primary center" bindtap="importPost" data-mode="manual"><image class="mini" src="/assets/icons/Plus-w.png" mode="aspectFill"/>新建菜谱</view>
+        <view class="own-action center handwritten" bindtap="importPost" data-mode="post">导入菜谱</view>
       </view>
+    </view>
+    <view class="journal-demo row" bindtap="importPost" data-mode="sample">
+      <image class="journal-cover" src="/assets/journal/0.jpg" mode="aspectFill"/>
+      <view class="grow"><view class="journal-kicker">图文示例 · 10 分钟</view>
+        <view class="journal-name">草莓酸奶吐司</view>
+        <view class="journal-copy">看看怎么拍封面、写步骤</view>
+      </view>
+      <image class="icon" src="/assets/icons/ChevronRight-g.png" mode="aspectFill"/>
     </view>
     <view class="row between shelves">
       <view wx:for="{{shelves}}" wx:key="id" class="shelf {{shelf === item.id ? 'shelf-on' : ''}}" data-value="{{item.id}}" bindtap="shelfPick">{{item.name}}</view>
     </view>
     <view class="empty center own-empty" wx:if="{{!cards.length && shelf !== 'passport'}}">
-      <image class="empty-pic" src="/assets/icons/BookHeart-a.png" mode="aspectFill"/>
+      <image class="empty-pic" src="/assets/icons/BookHeart-m.png" mode="aspectFill"/>
       <view class="h2">{{shelf === 'cooked' ? '点亮你的第一道菜' : shelf === 'own' ? '把私房菜留在这里' : shelf === 'saved' ? '还没有收藏' : '挑一道想学的菜'}}</view>
       <view class="hint">{{shelf === 'cooked' ? '只收录你确认做过的菜。收藏和导入不会自动点亮。' : shelf === 'own' ? '复制食谱正文导入，或从头把自己的做法写下来。' : '点一下菜谱上的爱心，下次就能从这里找到它。'}}</view>
       <view wx:if="{{shelf !== 'own'}}" class="pill primary" data-tab="explore" bindtap="go">去选菜</view>
-      <view wx:if="{{shelf === 'own'}}" class="pill primary" bindtap="importPost" data-mode="post">导入菜谱</view>
+      <view wx:if="{{shelf === 'own'}}" class="pill primary" bindtap="importPost" data-mode="manual">写下第一道菜</view>
     </view>
   </block>
 
@@ -206,6 +216,7 @@
       </view>
       <view class="card-name one-line">{{item.name}}</view>
       <view class="card-meta row"><image class="mini" src="/assets/icons/MapPin-m.png" mode="aspectFill"/><text class="card-country one-line">{{item.country}}</text><text class="sep"></text><image class="mini" src="/assets/icons/Clock3-m.png" mode="aspectFill"/>{{item.minutes}} 分钟</view>
+      <view wx:if="{{item.own && tab==='recipes'}}" class="own-sub one-line">{{item.stepCount}} 步 · {{item.occasion}}</view>
       <view wx:if="{{inventorySize}}" class="card-extra one-line {{item.missing ? '' : 'green'}}">{{item.missing ? '缺 '+item.short : '主料齐全 · 核对用量'}}</view>
     </view>
   </view>

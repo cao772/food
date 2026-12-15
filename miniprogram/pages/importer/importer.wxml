@@ -2,28 +2,28 @@
   <view class="navbar" style="padding-top:{{top}}px">
     <view class="ic-nav center" style="height:{{nav}}px">
       <view class="ic-back center" bindtap="back" aria-label="返回"><image class="icon-lg" src="/assets/icons/ChevronLeft-d.png" mode="aspectFill"/></view>
-      <text>{{stage==='source' ? '导入菜谱' : stage==='edit' ? '编辑菜谱' : '确认菜谱'}}</text>
+      <text>{{stage==='source' ? '导入菜谱' : stage==='review' ? '菜谱预览' : editId || isSample || fromText ? '编辑菜谱' : '新建菜谱'}}</text>
     </view>
   </view>
   <view style="height:{{top+nav}}px"></view>
-  <view class="ic-progress row">
-    <view class="ic-bar ic-done"></view>
-    <view class="ic-bar {{stage!=='source' ? 'ic-done' : ''}}"></view>
-    <view class="ic-bar {{stage==='review' ? 'ic-done' : ''}}"></view>
-  </view>
   <view wx:if="{{error}}" class="ic-alert">{{error}}</view>
+
   <block wx:if="{{stage==='source'}}">
-    <view class="h2">把想做的菜记下来</view>
-    <view class="hint ic-copy">粘贴小红书等平台上你有权使用的菜谱正文。仅有分享链接时，请先复制帖子的食材和做法。{{usb ? '保存后打开详情，可从相册为成品和每一步单独配图。' : ''}}</view>
+    <view class="row ic-invite">
+      <image class="ic-cat" src="/assets/journal/cat.jpg" mode="aspectFill"/>
+      <view class="grow"><view class="h2">把喜欢的菜记下来</view>
+        <view class="hint">粘贴菜谱正文，整理好再配上自己的照片。</view></view>
+    </view>
     <view class="row between">
       <text class="ic-label">菜谱正文</text>
       <view class="ic-link" bindtap="example">填入范例</view>
     </view>
-    <textarea class="ic-field ic-post" value="{{source}}" bindinput="input" data-field="source" maxlength="8000" placeholder="粘贴菜名、用时、食材和做法…" aria-label="菜谱正文" />
+    <textarea class="ic-field ic-post" value="{{source}}" bindinput="input" data-field="source" maxlength="8000" placeholder="粘贴有权使用的菜名、食材和做法。仅有分享链接时请补充正文。" aria-label="菜谱正文" />
     <view class="ic-footnote row between"><text>本地提取无需联网</text><text>{{source.length}} / 8000</text></view>
     <view class="ic-warning" wx:if="{{hasDraft}}">重新提取会替换未保存的草稿。</view>
-    <view class="ic-button primary center {{busy ? 'ic-wait' : ''}}" data-kind="local" bindtap="extract">{{busy ? '正在整理…' : '提取菜谱草稿'}}</view>
+    <view class="ic-button primary center" data-kind="local" bindtap="extract">{{busy ? '正在整理…' : '提取菜谱草稿'}}</view>
     <view class="ic-button secondary center" bindtap="manual">{{hasDraft ? '继续编辑草稿' : '手动填写'}}</view>
+    <view wx:if="{{!online}}" class="hint ic-muted">{{usb ? '本地可提取正文。识别截图时，请用 USB 连接 Mac 并启动「连接厨房助手」。' : '截图识别需要连接模型服务。'}}</view>
     <block wx:if="{{online}}">
       <view class="ic-choices row between">
         <view class="ic-online center" data-kind="online" bindtap="extract">AI 整理正文</view>
@@ -31,52 +31,132 @@
       </view>
       <view class="hint">在线识别会把正文或截图发给已配置的模型服务。请先遮住个人信息。</view>
     </block>
-    <view wx:if="{{!online}}" class="hint ic-muted">{{usb ? '本地可提取正文。使用截图时，请用 USB 连接 Mac 并启动「连接厨房助手」。' : '当前为离线模式。截图识别需要连接模型服务。'}}</view>
   </block>
+
   <block wx:if="{{stage==='edit'}}">
-    <view class="h2">{{fromText ? '核对提取结果' : '写下你的做法'}}</view>
-    <view class="hint ic-copy">食材按 2 人份记录。{{fromText ? '请按原文检查分量和步骤，补齐缺少的内容。' : '保存后可以按人数换算用量。'}}</view>
-    <view class="ic-label">菜名</view>
-    <input class="ic-field ic-input" placeholder="例如香葱拌豆腐" value="{{name}}" bindinput="input" data-field="name" maxlength="28" aria-label="菜名"/>
-    <view class="row between">
-      <view class="ic-country">
-        <view class="ic-label">国家或地区 <text class="ic-option">选填</text></view>
-        <input class="ic-field ic-input" value="{{country}}" bindinput="input" data-field="country" maxlength="16" placeholder="自家厨房" aria-label="国家或地区"/>
+    <view class="ic-empty-cover center" wx:if="{{!cover}}" data-index="-1" bindtap="choose">
+      <image class="ic-cat-lg" src="/assets/journal/cat.jpg" mode="aspectFill"/>
+      <view class="row ic-cover-title"><image class="icon" src="/assets/icons/Camera-o.png" mode="aspectFill"/>添加成品照</view>
+      <view class="ic-footnote">从相册选，或现在拍一张</view>
+    </view>
+    <view wx:if="{{cover}}" class="ic-cover">
+      <image class="fill" src="{{cover}}" mode="aspectFill" data-index="-1" bindtap="zoom"/>
+      <view class="ic-photo-tools row"><view class="ic-glass" data-index="-1" bindtap="choose">更换封面</view><view class="ic-glass" data-index="-1" bindtap="clearPhoto">移除</view></view>
+    </view>
+    <input class="ic-name" placeholder="给这道菜起个名字" value="{{name}}" bindinput="input" data-field="name" maxlength="28" aria-label="菜名"/>
+    <textarea class="ic-intro" value="{{intro}}" bindinput="input" data-field="intro" maxlength="180" placeholder="这道菜有什么故事，或让你想起了谁？" aria-label="菜谱简介"/>
+    <view class="row between ic-time-row">
+      <view class="ic-clock row">
+        <image class="mini" src="/assets/icons/Clock3-m.png" mode="aspectFill"/>
+        <input class="ic-time" value="{{minutes}}" bindinput="input" data-field="minutes" maxlength="4" type="number" placeholder="用时" aria-label="用时分钟"/>
+        <text>分钟</text>
       </view>
-      <view class="ic-minutes">
-        <view class="ic-label">用时（分钟）</view>
-        <input class="ic-field ic-input" value="{{minutes}}" bindinput="input" data-field="minutes" maxlength="4" type="number" placeholder="例如 15" aria-label="用时分钟"/>
+      <view class="row ic-levels">
+        <view wx:for="{{levels}}" wx:key="*this" class="ic-level {{level===item?'ic-picked':''}}" data-value="{{item}}" bindtap="setLevel">{{item}}</view>
       </view>
     </view>
-    <view class="ic-label">食材 <text class="ic-option">每行一项</text></view>
-    <textarea class="ic-field ic-items" value="{{ingredients}}" bindinput="input" data-field="ingredients" maxlength="3000" placeholder="食材名加用量，如鸡蛋 2 个、盐少许" aria-label="食材清单"/>
-    <view class="ic-label">做法 <text class="ic-option">每行一步</text></view>
-    <textarea class="ic-field ic-directions" value="{{steps}}" bindinput="input" data-field="steps" maxlength="8000" placeholder="写下备料、火候和烹饪时长" aria-label="烹饪步骤"/>
-    <view class="ic-label">小贴士 <text class="ic-option">选填</text></view>
-    <textarea class="ic-field ic-tip" value="{{tip}}" bindinput="input" data-field="tip" maxlength="300" placeholder="什么时候做、搭配什么吃，或你的独家窍门" aria-label="小贴士"/>
-    <view class="ic-button primary center" bindtap="preview">预览菜谱</view>
+    <view class="ic-sheet">
+      <view class="row between ic-section"><view class="ic-head">准备食材</view><view class="ic-count">2 人份</view></view>
+      <view class="ic-caption">一行一种食材，写上用量，保存后可按人数换算。</view>
+      <textarea class="ic-field ic-items" value="{{ingredients}}" bindinput="input" data-field="ingredients" maxlength="3000" placeholder="例如　吐司 2片，草莓 8颗，酸奶 100克" aria-label="食材清单"/>
+    </view>
+    <view class="row between ic-section">
+      <view class="ic-head">分步做法</view><view class="ic-count">共 {{sections.length}} 步</view>
+    </view>
+    <view class="ic-edit-step" wx:for="{{sections}}" wx:key="key">
+      <view class="row between ic-step-bar">
+        <view class="ic-step-index">第 {{index+1}} 步</view>
+        <view class="row">
+          <view wx:if="{{index>0}}" class="ic-op" bindtap="moveStep" data-index="{{index}}" data-delta="-1">上移</view>
+          <view wx:if="{{index+1<sections.length}}" class="ic-op" bindtap="moveStep" data-index="{{index}}" data-delta="1">下移</view>
+          <view class="ic-delete center" bindtap="deleteStep" data-index="{{index}}" aria-label="删除第 {{index+1}} 步"><image class="mini" src="/assets/icons/Trash2-m.png" mode="aspectFill"/></view>
+        </view>
+      </view>
+      <view class="row ic-composer">
+        <view class="ic-photo-slot center" wx:if="{{!item.photo}}" bindtap="choose" data-index="{{index}}">
+          <image class="icon-lg" src="/assets/icons/Camera-o.png" mode="aspectFill"/><text>添加照片</text>
+        </view>
+        <view class="ic-pic-column" wx:if="{{item.photo}}">
+          <image class="ic-step-thumb" mode="aspectFill" src="{{item.photo}}" bindtap="zoom" data-index="{{index}}"/>
+          <view class="row between ic-adjust"><text bindtap="choose" data-index="{{index}}">换图</text><text bindtap="clearPhoto" data-index="{{index}}">移除</text></view>
+        </view>
+        <view class="grow ic-paragraph">
+          <input class="ic-step-title" maxlength="30" placeholder="小标题（选填）" value="{{item.title}}" data-index="{{index}}" data-field="title" bindinput="stepInput" aria-label="第 {{index+1}} 步标题"/>
+          <textarea class="ic-directions" value="{{item.text}}" bindinput="stepInput" data-field="text" data-index="{{index}}" maxlength="500" placeholder="写下这一步怎么做…" aria-label="第 {{index+1}} 步做法"/>
+        </view>
+      </view>
+    </view>
+    <view class="ic-add center" bindtap="addStep">＋　添加下一步</view>
+    <view class="ic-section ic-head">我的小贴士</view>
+    <textarea class="ic-field ic-tip" value="{{tip}}" bindinput="input" data-field="tip" maxlength="300" placeholder="下次别忘了的小窍门…" aria-label="小贴士"/>
+    <view class="ic-label">标签</view>
+    <input class="ic-field ic-input" value="{{tagText}}" bindinput="input" data-field="tagText" maxlength="70" placeholder="早餐、快手、一人食（最多 6 个）" aria-label="标签"/>
+    <view class="ic-more row between" bindtap="toggleMore"><text>地区、口味和搭配</text><text>{{more?'收起 －':'展开 ＋'}}</text></view>
+    <block wx:if="{{more}}">
+      <view class="row between">
+        <view class="ic-half">
+          <view class="ic-label">国家或地区</view>
+          <input class="ic-field ic-input" value="{{country}}" bindinput="input" data-field="country" maxlength="16" placeholder="自家厨房" aria-label="国家或地区"/>
+        </view>
+        <view class="ic-half">
+          <view class="ic-label">口味</view>
+          <input class="ic-field ic-input" value="{{flavor}}" bindinput="input" data-field="flavor" maxlength="14" placeholder="例如清甜微酸" aria-label="口味"/>
+        </view>
+      </view>
+      <view class="row between">
+        <view class="ic-half"><view class="ic-label">适合什么时候</view>
+          <input class="ic-field ic-input" value="{{occasion}}" bindinput="input" data-field="occasion" maxlength="20" placeholder="周末早餐" aria-label="场景"/>
+        </view>
+        <view class="ic-half"><view class="ic-label">这道菜的特点</view>
+          <input class="ic-field ic-input" value="{{benefit}}" bindinput="input" data-field="benefit" maxlength="20" placeholder="不用烤箱" aria-label="特点"/>
+        </view>
+      </view>
+      <view class="ic-label">适合搭配</view>
+      <textarea class="ic-field ic-tip" value="{{pair}}" bindinput="input" data-field="pair" maxlength="140" placeholder="你会配哪道菜或哪杯饮料？" aria-label="搭配"/>
+    </block>
+    <view class="hint ic-muted">自己拍的配图只保存在本机，不会发给 AI。</view>
+    <view class="ic-dock">
+      <view class="primary ic-go center" bindtap="preview">{{busy?'正在处理照片…':'预览菜谱'}}</view>
+    </view>
   </block>
-  <block wx:if="{{stage==='review'}}">
-    <view class="ic-paper">
-      <view class="h2 ic-title">{{review.name}}</view>
-      <view class="ic-meta">{{review.country}} · {{review.minutes}} 分钟 · 2 人份</view>
-      <view class="ic-label">食材清单</view>
-      <view class="ic-ingredient row between" wx:for="{{portions}}" wx:key="name">
-        <text class="grow">{{item.name}}</text><text class="qty ic-qty">{{item.amount}}</text>
-      </view>
-      <view class="ic-label">做法</view>
-      <view class="ic-step" wx:for="{{directions}}" wx:key="index">
-        <view class="ic-step-name">{{item.title}}</view>
-        <view>{{item.text}}</view>
-      </view>
-      <block wx:if="{{tip}}">
-        <view class="ic-label">小贴士</view><view class="ic-advice">{{tip}}</view>
-      </block>
+
+  <block wx:if="{{stage==='review' && review}}">
+    <view class="ic-cover" wx:if="{{review.cover}}">
+      <image class="fill" src="{{review.cover}}" data-index="-1" mode="aspectFill" bindtap="zoom"/>
+      <view class="ic-badge" wx:if="{{isSample}}">图文示例</view>
     </view>
-    <view class="hint ic-muted">保存到“我的菜”后，实际做完并打卡才会点亮这道菜。</view>
-    <view class="ic-actions row between">
-      <view class="ic-change secondary center" bindtap="back">继续修改</view>
-      <view class="ic-save primary center" bindtap="save">确认保存</view>
+    <view class="ic-review-head row between">
+      <view class="ic-title grow">{{review.name}}</view>
+      <image class="ic-stamp" src="/assets/journal/cat.jpg" mode="aspectFill"/>
+    </view>
+    <view class="ic-meta row">
+      <image class="mini" src="/assets/icons/Clock3-m.png" mode="aspectFill"/>{{review.minutes}} 分钟<text class="sep"></text>{{review.level}}<text class="sep"></text>2 人份<text class="sep"></text><text class="grow one-line">{{review.country}}</text>
+    </view>
+    <view class="ic-description">{{review.intro}}</view>
+    <view class="ic-tags row"><text class="ic-tag" wx:for="{{review.tags}}" wx:key="*this">{{item}}</text></view>
+    <view class="ic-sheet ic-ingredients">
+      <view class="row between"><view class="ic-head">食材清单</view><view class="ic-count">2 人份</view></view>
+      <view class="ic-caption">点食材切换主料和辅料。推荐时只计算主料。</view>
+      <view class="ic-ingredient row between" wx:for="{{portions}}" wx:key="name" bindtap="toggleMain" data-index="{{index}}">
+        <text class="ic-kind {{item.main?'ic-main':''}}">{{item.main?'主料':'辅料'}}</text>
+        <text class="grow">{{item.name}}</text><text class="qty">{{item.amount}}</text>
+      </view>
+    </view>
+    <view class="ic-section row between"><view class="ic-head">分步做法</view><view class="ic-count">{{directions.length}} 步</view></view>
+    <view class="ic-story" wx:for="{{directions}}" wx:key="index">
+      <view class="row"><text class="ic-number center">{{index+1}}</text><text class="ic-step-name grow">{{item.title}}</text></view>
+      <image wx:if="{{item.photo}}" class="ic-story-photo" src="{{item.photo}}" mode="aspectFill" bindtap="zoom" data-index="{{index}}"/>
+      <view class="ic-step-body">{{item.text}}</view>
+    </view>
+    <view wx:if="{{tip || pair || flavor || occasion || benefit}}" class="ic-notes">
+      <block wx:if="{{tip}}"><view class="ic-note-title">我的小贴士</view><view class="ic-advice">{{tip}}</view></block>
+      <block wx:if="{{pair}}"><view class="ic-note-title">适合搭配</view><view class="ic-advice">{{pair}}</view></block>
+      <view class="ic-tags row"><text wx:if="{{flavor}}" class="ic-tag">{{flavor}}</text><text wx:if="{{occasion}}" class="ic-tag">{{occasion}}</text><text wx:if="{{benefit}}" class="ic-tag">{{benefit}}</text></view>
+    </view>
+    <view class="hint ic-muted">{{isSample?'示例配图由 AI 生成。可以换成自己的照片。':editId?'保存修改后，之前的打卡和收藏都会保留。':'菜谱保存在本机，做完打卡后才会点亮。'}}</view>
+    <view class="ic-dock row between">
+      <view class="ic-change secondary center" bindtap="back">{{isSample?'改成我的做法':'继续修改'}}</view>
+      <view class="ic-save primary center" bindtap="save">{{busy?'保存中…':editId?'保存修改':isSample?'存到我的菜':'确认保存'}}</view>
     </view>
   </block>
 </view>

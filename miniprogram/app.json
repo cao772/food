@@ -4,7 +4,7 @@
     "navigationStyle": "custom",
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "一口世界",
-    "backgroundColor": "#fffcf8",
+    "backgroundColor": "#fffcf6",
     "backgroundTextStyle": "dark"
   },
   "sitemapLocation": "sitemap.json"

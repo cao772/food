@@ -1,6 +1,6 @@
 {
   "name": "one-bite-world",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "description": "一口世界 · 家庭食材库与菜谱 Android App 和微信小程序",
   "engines": {
@@ -14,6 +14,7 @@
     "daily": "node automation/run.js collect --limit 8",
     "catalog": "node automation/run.js publish",
     "evaluate": "node automation/evaluate.js",
+    "journal": "node preview/build.js preview/journal.html --journal",
     "preview": "node preview/build.js preview/one-bite.html",
     "start": "node server/index.js",
     "android:build": "bash android/build.sh",

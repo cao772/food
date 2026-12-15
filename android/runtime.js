@@ -43,6 +43,7 @@ window.onKitchen = raw => {
   job.success(result)
 }
 window.onKitchenBack = () => {
+  if (typeof viewer!=='undefined' && viewer?.open) { viewer.close(); return true }
   if (wx.closeOverlay?.()) return true
   const page = currentPage()
   if (dialog.open) { dialog.close('no'); return true }
@@ -52,6 +53,11 @@ window.onKitchenBack = () => {
   if (page.data.q || page.data.region || page.data.isFiltered || page.data.collection !== 'all' || page.data.feed !== '推荐') { page.reset(); return true }
   return false
 }
+
+// The journal picker supplies local wxfile paths and never sends the file to USB.
+// Keep the AI and legacy gallery picker below unchanged: they need a File object.
+wx.chooseJournalPhoto=wx.chooseMedia
+const journalFiles=wx.getFileSystemManager?.()
 
 // System picker only. Keep the File in memory until the user gives upload consent.
 // Re-encode locally to remove EXIF, limit pixel dimensions and fit the 3 MiB cap.
@@ -69,6 +75,7 @@ wx.chooseMedia = ({success,fail}) => {
   field.click()
 }
 wx.getFileSystemManager = () => ({
+  ...journalFiles,
   async readFile({filePath,success,fail}) {
     try {
       const bitmap = await createImageBitmap(filePath)

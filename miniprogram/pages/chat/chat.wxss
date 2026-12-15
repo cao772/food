@@ -1,7 +1,7 @@
 .ch-page { padding: 0 30rpx calc(228rpx + env(safe-area-inset-bottom)); word-break: break-word; }
 .ch-nav { position: relative; font-size: 32rpx; font-weight: 650; }
 .ch-back { position: absolute; height: 100%; width: 80rpx; left: 10rpx; }
-.ch-welcome { margin: 18rpx 0 36rpx; border-radius: 35rpx; padding: 30rpx; background: linear-gradient(150deg,#ffe5cf,#fff4e9 72%); }
+.ch-welcome { margin: 18rpx 0 36rpx; border-radius: 35rpx; padding: 30rpx; background: linear-gradient(150deg,#e7efde,#faf2df 72%); }
 .ch-hat { width: 52rpx; height: 52rpx; margin-right: 12rpx; }
 .ch-mode { color: #bf4019; font-size: 24rpx; font-weight: 650; }
 .ch-total { font-size: 24rpx; color: #87543a; }
@@ -11,7 +11,7 @@
 .ch-msg { margin: 24rpx 0 0; }
 .ch-text { display: inline-block; white-space: pre-wrap; background: #f2efe9; padding: 20rpx 25rpx; line-height: 1.7; font-size: 28rpx; max-width: 94%; border-radius: 8rpx 28rpx 28rpx 28rpx; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
 .ch-mine { text-align: right; }
-.ch-mine .ch-text { border-radius: 28rpx 8rpx 28rpx 28rpx; background: #ffe4d2; color: #743316; }
+.ch-mine .ch-text { border-radius: 28rpx 8rpx 28rpx 28rpx; background: #e7efde; color: #334a36; }
 .ch-card, .ch-update { margin-top: 16rpx; padding: 24rpx; border: 2rpx solid #f0e9df; border-radius: 26rpx; background: #fff; }
 .ch-update { max-width: 94%; }
 .ch-change { color: #352e29; line-height: 1.8; padding: 4rpx 0; overflow-wrap: anywhere; }
@@ -26,7 +26,7 @@
 .ch-ok { color: #30724e; font-weight: 600; }
 .ch-needs { font-size: 24rpx; color: #73695e; line-height: 1.55; }
 .ch-pair { margin-top: 18rpx; border-top: 2rpx solid #f0e9df; padding-top: 15rpx; font-size: 25rpx; line-height: 1.65; color: #655b4d; }
-.ch-dock { position: fixed; left: 0; right: 0; z-index: 12; bottom: 0; padding: 18rpx 30rpx calc(21rpx + env(safe-area-inset-bottom)); background: #fffcf8; border-top: 1rpx solid #eee5dc; }
+.ch-dock { position: fixed; left: 0; right: 0; z-index: 12; bottom: 0; padding: 18rpx 30rpx calc(21rpx + env(safe-area-inset-bottom)); background: #fffcf6; border-top: 1rpx solid #eee5dc; }
 .ch-shortcuts { margin-bottom: 18rpx; }
 .ch-shortcut { padding: 13rpx 23rpx; font-size: 25rpx; border-radius: 44rpx; color: #814422; background: #fff0e2; margin-right: 15rpx; }
 .ch-input { height: 85rpx; font-size: 27rpx; color: #322e2a; border-radius: 48rpx; padding: 0 27rpx; background: #f0ede8; }

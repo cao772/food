@@ -4,6 +4,8 @@
   const photos = new Map()
   const picking = new Map()
   const retired = new Map()
+  let hydrated = false
+  wx.personalPhotosReady = () => hydrated
   let version = 0
   function prefixFor(id) {
     if (typeof id!=='string' || !/^[a-z0-9_-]+$/i.test(id)) throw Error('请先选择菜谱。')
@@ -63,6 +65,7 @@
     // Blob references in IndexedDB avoid retaining full base64 strings in JS.
     const rows=await transaction(db,'readonly',store=>store.getAll())
     for (const {key,blob} of rows) display(key,blob)
+    hydrated=true
     if (rows.length) refresh()
     return db
   }).catch(()=>{

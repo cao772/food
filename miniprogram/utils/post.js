@@ -142,12 +142,20 @@ function makeRecipe(form) {
   if (!Number.isInteger(minutes)||minutes<1||minutes>1440) throw new Error('用时请填 1 到 1440 的整数分钟')
   if (tip.length>300) throw new Error('小贴士请控制在 300 字以内')
   const lines=ingredientLines(form.ingredients)
-  const directions=stepLines(form.steps)
+  // 图文步骤的分界由用户决定。分号、换行和数字都保留在所属图片下。
+  const rows=Array.isArray(form.sections) ? form.sections : null
+  const directions=rows ? rows.map(s=>clean(s.text)) : stepLines(form.steps)
   if (!lines.length || lines.length>50) throw new Error('请填写 1 到 50 项食材，每行一项')
   if (!directions.length || directions.length>50) throw new Error('请填写 1 到 50 个步骤，每行一步')
   const ingredients=lines.map(parseItem)
   if (new Set(ingredients.map(i=>i[0])).size!==ingredients.length) throw new Error('有重名食材，请把相同的食材合成一项')
   const steps=directions.map((s,i)=>{
+    if(rows) {
+      const title=clean(rows[i].title)
+      if(!s || s.length>500)throw Error('请为第 '+(i+1)+' 步填写 1 到 500 字的做法')
+      if(title.length>30)throw Error('第 '+(i+1)+' 步的标题请控制在 30 字以内')
+      return [title || '第 '+(i+1)+' 步',s]
+    }
     const parts=s.match(/^([^：:]{1,12})[：:]\s*(.+)$/)
     return parts?[parts[1],parts[2]]:['第 '+(i+1)+' 步',s]
   })
@@ -160,4 +168,4 @@ function makeRecipe(form) {
   if (JSON.stringify(recipe).length>12000) throw new Error('这份菜谱太长了，请精简食材或步骤')
   return recipe
 }
-module.exports={example,sourceText,parsePost,makeRecipe}
+module.exports={example,sourceText,parsePost,makeRecipe,stepLines}

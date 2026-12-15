@@ -2,14 +2,14 @@
   <view class="navbar" style="padding-top:{{top}}px">
     <view class="detail-nav row" style="height:{{nav}}px">
       <view class="back center" bindtap="back" aria-label="返回"><image class="icon-lg" src="/assets/icons/ChevronLeft-d.png" mode="aspectFill"/></view>
-      <view class="detail-nav-title">{{cooking ? '跟着做' : done ? '菜卡已点亮' : '菜谱详情'}}</view>
+      <view class="detail-nav-title">{{cooking ? '跟着做' : done ? '菜卡已点亮' : own ? '我的菜谱' : '菜谱详情'}}</view>
     </view>
   </view>
   <view style="height:{{nav + top}}px"></view>
   <block wx:if="{{!cooking && !done}}">
-    <view class="recipe-pic {{plate ? 'illustrated' : ''}}">
+    <view class="recipe-pic {{plate ? 'illustrated' : ''}} {{own ? 'editable' : ''}}">
       <image wx:if="{{!plate && !hasCover}}" class="fill" src="{{pic}}" mode="aspectFill"/>
-      <image wx:if="{{hasCover}}" class="fill" src="{{pic}}" mode="aspectFill" data-slot="cover" bindtap="viewPhoto"/>
+      <image wx:if="{{hasCover}}" class="fill" src="{{pic}}" mode="aspectFill" data-slot="cover" bindtap="viewPhoto" aria-label="放大查看封面"/>
       <view wx:if="{{plate}}" class="cloth" style="background-color:{{plate.cloth}}">
         <view class="dish-art" style="{{plate.art}}"></view>
         <view class="lead">
@@ -19,6 +19,7 @@
           </view>
         </view>
       </view>
+      <view wx:if="{{own}}" class="recipe-edit row" bindtap="editOwn" hover-class="pressed"><image class="mini" src="/assets/icons/PencilLine-m.png" mode="aspectFill"/>编辑菜谱</view>
       <view class="pic-tag row"><image class="mini" src="/assets/icons/MapPin-w.png" mode="aspectFill"/>{{recipe.country}}</view>
       <view class="recipe-heart center" bindtap="like" aria-label="{{liked ? '取消收藏' : '收藏'}}{{recipe.name}}"><image class="icon-lg" src="/assets/icons/Heart-{{liked ? 'a' : 'd'}}.png" mode="aspectFill"/></view>
     </view>
@@ -33,7 +34,7 @@
         <view class="photo-action" data-slot="cover" bindtap="putPhoto">{{personalCover?'换照片':'+ 成品图'}}</view>
         <view wx:if="{{personalCover}}" class="photo-action" data-slot="cover" bindtap="removePhoto">移除</view>
       </view>
-      <view class="native-name">{{recipe.local}}</view>
+      <view class="native-name" wx:if="{{!own}}">{{recipe.local}}</view>
       <view class="recipe-stats row">
         <view class="row"><image class="mini" src="/assets/icons/Clock3-m.png" mode="aspectFill"/>{{recipe.minutes}} 分钟</view>
         <text class="sep"></text>
@@ -41,8 +42,8 @@
         <text class="sep"></text>
         <view>{{recipe.flavor}}</view>
       </view>
-      <view class="row meal-tags"><text class="meal-label">{{meta.occasion}}</text><text class="meal-label">{{meta.benefit}}</text></view>
-      <view class="description">{{recipe.intro}}</view>
+      <view class="row meal-tags"><text class="meal-label" wx:for="{{labels}}" wx:key="*this">{{item}}</text></view>
+      <view wx:if="{{recipe.intro}}" class="description">{{recipe.intro}}</view>
       <view wx:if="{{recipe.edition}}" class="portion-note">{{recipe.sourceLabel}}家常版，尚未试做。</view>
       <view class="stock-box" wx:if="{{inventorySize}}">
         <view class="row between">
@@ -79,8 +80,8 @@
       </view>
       <view class="guide-count row between"><text>第 {{step + 1}} 步</text><text class="hint">共 {{steps.length}} 步</text></view>
       <view class="progress-track"><view class="progress-fill" style="width:{{steps[step].percent}}%"></view></view>
-      <view class="step-title">{{steps[step].title}}</view>
-      <image wx:if="{{steps[step].photo}}" class="step-photo follow-photo" src="{{steps[step].photo}}" data-slot="{{step + 1}}" bindtap="viewPhoto" mode="aspectFit"/>
+      <view wx:if="{{steps[step].named}}" class="step-title">{{steps[step].title}}</view>
+      <image wx:if="{{steps[step].photo}}" class="step-photo follow-photo" src="{{steps[step].photo}}" data-slot="{{step + 1}}" bindtap="viewPhoto" mode="aspectFit" aria-label="放大查看步骤图"/>
       <view class="step-body">{{steps[step].body}}</view>
       <view class="h2" wx:if="{{showItems}}">食材清单</view>
     </view>
@@ -94,22 +95,22 @@
 
   <block wx:if="{{!cooking && !done}}">
     <view class="recipe-main method">
-      <text class="h2">烹饪步骤</text>
-      <text wx:if="{{photoCount}}" class="step-counter">{{photoCount}} / {{steps.length}} 步有图</text>
+      <view class="row between"><text class="h2">烹饪步骤</text><text wx:if="{{photoCount}}" class="step-counter">{{photoCount}} / {{steps.length}} 步有图</text><text wx:if="{{!photoCount}}" class="hint">共 {{steps.length}} 步</text></view>
       <view class="method-item" wx:for="{{steps}}" wx:key="num" bindtap="start" data-step="{{index}}">
-        <view class="method-num center">{{item.num}}</view>
-        <view class="grow">
-          <view class="method-title row between">{{item.title}}<image class="mini" src="/assets/icons/ChevronRight-m.png" mode="aspectFill"/></view>
-          <view class="method-text">{{item.body}}</view>
-          <image wx:if="{{item.photo}}" class="step-photo" src="{{item.photo}}" data-slot="{{item.num}}" catchtap="viewPhoto" mode="aspectFit"/>
-          <view wx:if="{{photosEnabled}}" class="photo-tools row">
-            <view wx:if="{{item.photo}}" class="photo-info grow" data-slot="{{item.num}}" catchtap="viewPhoto">{{item.privatePhoto?'我的照片':'查看大图和来源'}}</view>
-            <view class="photo-action" data-slot="{{item.num}}" catchtap="putPhoto">{{item.privatePhoto?'换照片':'+ 步骤图'}}</view>
-            <view wx:if="{{item.privatePhoto}}" class="photo-action" data-slot="{{item.num}}" catchtap="removePhoto">移除</view>
-          </view>
+        <view class="method-title row">
+          <view wx:if="{{item.named}}" class="method-num center">{{item.num}}</view>
+          <text class="grow">{{item.title}}</text>
+          <image class="mini" src="/assets/icons/ChevronRight-m.png" mode="aspectFill"/>
+        </view>
+        <image wx:if="{{item.photo}}" class="step-photo" src="{{item.photo}}" data-slot="{{item.num}}" catchtap="viewPhoto" mode="aspectFit" lazy-load="{{true}}" aria-label="放大查看第 {{item.num}} 步配图"/>
+        <view class="method-text">{{item.body}}</view>
+        <view wx:if="{{photosEnabled}}" class="photo-tools row">
+          <view wx:if="{{item.photo}}" class="photo-info grow" data-slot="{{item.num}}" catchtap="viewPhoto">{{item.privatePhoto?'我的照片':'查看大图和来源'}}</view>
+          <view class="photo-action" data-slot="{{item.num}}" catchtap="putPhoto">{{item.privatePhoto?'换照片':'+ 步骤图'}}</view>
+          <view wx:if="{{item.privatePhoto}}" class="photo-action" data-slot="{{item.num}}" catchtap="removePhoto">移除</view>
         </view>
       </view>
-      <view class="chef-note">
+      <view class="chef-note" wx:if="{{recipe.tip}}">
         <view class="note-title row"><image class="icon" src="/assets/icons/ChefHat-a.png" mode="aspectFill"/>厨房小贴士</view>
         <view class="note-text">{{recipe.tip}}</view>
       </view>
@@ -127,6 +128,7 @@
           <image class="mini" mode="aspectFill" src="/assets/icons/ChevronRight-g.png"/>
         </view>
       </view>
+      <view wx:if="{{readingEnabled && !own}}" class="reading-link row between" bindtap="reading">查找相关博主图文<image class="mini" src="/assets/icons/ChevronRight-g.png" mode="aspectFill"/></view>
       <view wx:if="{{!own && !recipe.sourceLabel && !hasCover}}" class="image-note">家常版做法 · 图片由 AI 生成，仅供参考</view>
       <view wx:if="{{recipe.sourceLabel && !recipe.edition}}" class="image-note">家常改写 · {{recipe.sourceLabel}} · {{recipe.license}}</view>
       <view wx:if="{{own}}" class="delete-own" bindtap="deleteOwn">删除这份私房菜谱</view>
